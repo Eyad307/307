@@ -7,7 +7,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test --test-timeout=240000 tests/unit.test.js tests/e2e.test.mjs"
+    "test": "node --test --test-timeout=240000 tests/unit.test.js tests/security.test.js tests/e2e.test.mjs"
   },
   "engines": {
     "node": ">=22.13"
