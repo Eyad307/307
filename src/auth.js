@@ -87,7 +87,12 @@ export function parseCookies(header) {
   const out = {};
   for (const part of (header || '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0) out[part.slice(0, i).trim()] = safeDecode(part.slice(i + 1).trim());
   }
   return out;
+}
+
+// A malformed percent-encoding in a client-supplied cookie must be treated as "no value", not a server error.
+export function safeDecode(s) {
+  try { return decodeURIComponent(s); } catch { return null; }
 }

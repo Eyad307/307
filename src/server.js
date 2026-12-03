@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
-import { createAuth, httpError } from './auth.js';
+import { createAuth, httpError, safeDecode } from './auth.js';
 import { enqueueAnalysis } from './analyze.js';
 import { forecastViews } from './forecast.js';
 import { aiEnabled } from './ai.js';
@@ -237,7 +237,7 @@ function wrap(fn) {
 function parseCookie(header, name) {
   for (const part of (header || '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0 && part.slice(0, i).trim() === name) return safeDecode(part.slice(i + 1).trim());
   }
   return null;
 }
@@ -284,6 +284,8 @@ function actualToApi(a) {
 
 function optionalNumber(v, name, min, max, integer) {
   if (v === undefined || v === null || v === '') return null;
+  // Accept only JSON numbers or numeric strings; arrays and objects must not coerce to numbers.
+  if (typeof v !== 'number' && typeof v !== 'string') throw httpError(400, `قيمة غير صالحة في الحقل ${name}`);
   const n = Number(v);
   if (!Number.isFinite(n) || n < min || n > max || (integer && !Number.isInteger(n))) {
     throw httpError(400, `قيمة غير صالحة في الحقل ${name}`);
