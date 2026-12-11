@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عين الصقر السعودي — محاكاة بحثية</title>
+<meta name="claude:search" content="محاكاة بحثية تفاعلية بالعربية لاختبار فرضيات الإنذار المبكر والمراقبة الجوية ببيانات اصطناعية غير تشغيلية. يغيّر المستخدم الإعدادات ويشغّل تجارب مونت كارلو لأقمار المدار المنخفض ودمج المصادر والتصنيف الآلي والذاكرة عند انقطاع البيانات والمقاييس المغناطيسية، ثم يقرأ تقريراً علمياً. تبدو كلوحة مختبر أبحاث فضائية داكنة فيها كرة أرضية وأقمار ورسوم بيانية وجداول.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مختبر أبحاث فضائية؛ هادئ ودقيق وصريح، الأرقام قبل الادعاءات
+   IDEA: لوحة قياس في مركز أبحاث: كل شاشة جهاز قياس يعمل أمامك
+   PICTURE: الكرة الأرضية من فوق المملكة، الأقمار وبصمات تغطيتها تتحرك
+   COLOUR and TYPE: ليل أخضر داكن، أخضر العلم للنتيجة، سماوي للأقمار، مرجاني للإنذار، كهرماني لعدم اليقين؛ IBM Plex Sans Arabic
+   LAYOUT: رأس وتبويبات؛ كل شاشة: لوحة إعدادات ضيقة ورسم كبير ثم المؤشرات والجداول */
+:root{color-scheme:dark;--bg:#050d0a;--pn:#0b1813;--pn2:#10221a;--ln:#1f3d30;--ink:#e6f1eb;--mu:#95b8a6;--gr:#25c26e;--dg:#006c35;--sk:#5cc8ff;--al:#ff6b4a;--un:#f0c35a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Noto Sans Arabic","DejaVu Sans",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:radial-gradient(120% 140% at 80% 0%,#0c3a24 0%,#071a12 45%,var(--bg) 100%);border-bottom:1px solid var(--ln);padding-bottom:14px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 8px}
+.lead{color:var(--mu);max-width:70ch;margin:0 0 14px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px}
+nav a{flex:none;color:var(--mu);text-decoration:none;padding:8px 14px;border:1px solid var(--ln);border-radius:999px;min-height:44px;display:flex;align-items:center;font-size:15px}
+nav a.on{background:var(--dg);color:#fff;border-color:var(--gr)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sk);outline-offset:2px}
+section.scr{display:none}section.scr.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.pn+.pn{margin-top:14px}
+label.f{display:block;margin:0 0 10px;font-size:14px;color:var(--mu)}
+label.f output{color:var(--ink);float:left;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gr);height:28px;margin:2px 0 0}
+select,input[type=number]{font:inherit;font-size:16px;width:100%;background:var(--pn2);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:8px;min-height:44px;margin-top:4px}
+.chk{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--gr)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px;padding:8px 16px;font-size:16px}
+.go{background:var(--gr);color:#03120a;border:0;font-weight:700}
+.go:disabled{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fig{position:relative;min-height:340px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig svg{direction:ltr}
+.fig.tall{min-height:460px}.fig.mid{min-height:260px}.fig.sm{min-height:200px}
+.cap{font-size:13px;color:var(--mu);margin:6px 2px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.kpi .v{font-size:clamp(20px,2.4vw,26px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .l{font-size:13px;color:var(--mu)}
+.kpi.al .v{color:var(--al)}.kpi.ok .v{color:var(--gr)}.kpi.un .v{color:var(--un)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.fact{background:#0d3b26;color:#86e6b2}.hyp{background:#3b300c;color:var(--un)}
+.good{color:var(--gr)}.bad{color:var(--al)}.mid{color:var(--un)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:start;vertical-align:top}
+th{color:var(--mu);font-weight:600;font-size:13px}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.bars .b{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.bars .t{height:14px;background:var(--pn2);border-radius:4px;overflow:hidden}
+.bars .t i{display:block;height:100%}
+.bars .n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip{display:flex;direction:ltr;gap:1px;margin:2px 0}.strip i{flex:1 1 0;height:16px;border-radius:2px}
+.mon{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px;background:var(--c)}
+.note{font-size:14px;color:var(--mu);border-inline-start:3px solid var(--ln);padding-inline-start:10px;margin:12px 0}
+.busy{color:var(--un);font-size:14px}
+#rep{background:#fbfcfb;color:#122019;border-radius:12px;padding:clamp(18px,4vw,48px);max-width:900px}
+#rep h2{color:#063d22}#rep h3{color:#063d22;border-bottom:1px solid #cfe0d6;padding-bottom:4px}
+#rep table td,#rep table th{border-color:#d7e4dc;color:#122019}
+#rep .note{color:#3b5a4a;border-color:#cfe0d6}
+#rep .good{color:#05753a}#rep .bad{color:#b8321a}#rep .mid{color:#8a6300}
+#rep .bars .t{background:#e7efea}#rep .bars .b{grid-template-columns:minmax(0,11em) minmax(0,1fr) 7em}
+footer{color:var(--mu);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.bars .b{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;color:#000}
+ header,footer,section.scr:not(#report),.noprint{display:none!important}
+ #report{display:block!important;padding:0}
+ #rep{max-width:none;padding:0;border-radius:0}
+ #rep h3{break-after:avoid}#rep table,#rep .bars{break-inside:avoid}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>عين الصقر السعودي</h1>
+   <p class="lead">محاكاة بحثية غير تشغيلية لاختبار فرضيات تحسين الإنذار المبكر والمراقبة الجوية. كل البيانات والسيناريوهات اصطناعية، وكل رقم معروض محسوب من تجارب مونت كارلو داخل المتصفح بمولد عشوائي ذي بذرة ثابتة.</p>
+  </div>
+  <div class="row noprint"><button class="go" id="run-all">تشغيل كل الاختبارات</button><span class="busy" id="busy"></span></div>
+ </div>
+ <nav class="noprint" aria-label="أقسام المحاكاة">
+  <a href="#globe">الأرض والأقمار</a><a href="#sources">مصادر البيانات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#memory">الذاكرة الذكية</a><a href="#mag">الضوضاء المغناطيسية</a><a href="#compare">مقارنة النتائج</a><a href="#report">التقرير العلمي</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- 1. الأرض والأقمار -->
+<section class="scr band" id="globe"><div class="wrap">
+ <h2>تغطية كوكبة أقمار المدار المنخفض فوق المملكة</h2>
+ <p class="lead">مدارات دائرية بنمط ووكر، مع دوران الأرض. تُحسب التغطية على شبكة نقاط داخل حدود تقريبية للمملكة كل دقيقة على مدى 24 ساعة.</p>
+ <div class="grid">
+  <div class="pn">
+   <label class="f">الارتفاع (كم) <output id="o-h"></output><input type="range" id="g-h" min="300" max="1200" step="10" value="550"></label>
+   <label class="f">الميل المداري (°) <output id="o-inc"></output><input type="range" id="g-inc" min="20" max="98" step="1" value="40"></label>
+   <div class="two">
+    <label class="f">مستويات مدارية <output id="o-pl"></output><input type="range" id="g-pl" min="1" max="12" step="1" value="4"></label>
+    <label class="f">أقمار لكل مستوى <output id="o-per"></output><input type="range" id="g-per" min="1" max="12" step="1" value="4"></label>
+   </div>
+   <label class="f">أقل زاوية ارتفاع للرصد (°) <output id="o-eps"></output><input type="range" id="g-eps" min="10" max="60" step="1" value="30"></label>
+   <label class="f">نوع المستشعر<select id="g-sen"><option value="th">حراري (يعمل ليلاً ونهاراً)</option><option value="op">بصري (نهاراً فقط)</option></select></label>
+   <label class="f">الزاوية اللحظية للبكسل IFOV (ميكرو راديان) <output id="o-ifov"></output><input type="range" id="g-ifov" min="5" max="60" step="1" value="20"></label>
+   <button class="go" id="g-run">احسب التغطية</button>
+  </div>
+  <div>
+   <div class="fig tall"><canvas id="globe-cv" aria-label="الكرة الأرضية والأقمار"></canvas></div>
+   <div class="row" style="margin-top:8px">
+    <button class="ghost" id="g-play">تشغيل الحركة</button>
+    <label class="f" style="flex:1;margin:0">زمن المحاكاة <output id="o-t"></output><input type="range" id="g-t" min="0" max="1439" step="1" value="0"></label>
+   </div>
+   <div class="legend"><span style="--c:#5cc8ff">قمر وبصمة رصده</span><span style="--c:#25c26e">نقطة مغطاة الآن</span><span style="--c:#3a4b43">نقطة خارج التغطية</span></div>
+  </div>
+ </div>
+ <div class="kpis" id="g-kpi"></div>
+ <h3>نسبة المملكة المغطاة خلال 24 ساعة</h3>
+ <div class="fig sm"><svg id="g-line"></svg></div>
+ <p class="cap">المحور الأفقي بالساعات. المناطق المرجانية: لحظات لا يغطي فيها أي قمر أي نقطة من المملكة.</p>
+ <h3>قمر واحد مقابل الكوكبة الحالية</h3>
+ <div class="scroll"><table id="g-cmp"></table></div>
+ <div class="note" id="g-note"></div>
+</div></section>
+
+<!-- 2. مصادر البيانات -->
+<section class="scr band" id="sources"><div class="wrap">
+ <h2>لوحة مراقبة مصادر البيانات الافتراضية</h2>
+ <p class="lead">اختر المصادر وحالات الانقطاع والضوضاء، ثم شغّل سيناريو مخصصاً. كل مصدر نموذج احتمالي بسيط بافتراضات معلنة، وليس محاكاة فيزيائية لجهاز حقيقي.</p>
+ <div class="grid">
+  <div class="pn" id="src-ctl">
+   <h3 style="margin-top:0">المصادر المستخدمة</h3>
+   <div id="src-use"></div>
+   <h3>انقطاع مصدر</h3>
+   <div id="src-out"></div>
+   <label class="f">مضاعف الضوضاء <output id="o-noise"></output><input type="range" id="s-noise" min="1" max="4" step="0.1" value="1"></label>
+   <label class="f">احتمال تقرير متعارض <output id="o-conf"></output><input type="range" id="s-conf" min="0" max="0.5" step="0.01" value="0"></label>
+   <label class="f">تغطية الشبكة الأرضية <output id="o-gcov"></output><input type="range" id="s-gcov" min="0.05" max="0.9" step="0.05" value="0.35"></label>
+   <label class="f">تباعد المقاييس المغناطيسية (م) <output id="o-msp"></output><input type="range" id="s-msp" min="200" max="5000" step="100" value="2000"></label>
+   <label class="f">عتبة الإنذار τ <output id="o-tau"></output><input type="range" id="s-tau" min="0.2" max="0.9" step="0.05" value="0.5"></label>
+   <button class="go" id="s-run">تشغيل السيناريو المخصص</button>
+  </div>
+  <div>
+   <div class="pn"><h3 style="margin-top:0">آخر 60 حدثاً في السيناريو المخصص</h3><div class="mon" id="s-mon"><span class="cap">شغّل السيناريو لعرض البث.</span></div>
+    <div class="legend"><span style="--c:#25c26e">رصد</span><span style="--c:#24372e">لا رصد</span><span style="--c:#0a120e;outline:1px dashed #557">غير متاح</span><span style="--c:#f0c35a">تقرير معكوس (تعارض)</span><span style="--c:#ff6b4a">إنذار / هدف افتراضي</span></div></div>
+   <div class="kpis" id="s-kpi"></div>
+   <div class="scroll"><table id="s-tab" class="stack"></table></div>
+  </div>
+ </div>
+ <h3>افتراضات المصادر</h3>
+ <div class="scroll"><table id="s-assume" class="stack"></table></div>
+</div></section>
+
+<!-- 3. الذكاء الاصطناعي -->
+<section class="scr band" id="ai"><div class="wrap">
+ <h2>لوحة الذكاء الاصطناعي: تصنيف الأحداث ودرجة الثقة</h2>
+ <p class="lead">انحدار لوجستي يُدرَّب على بيانات اصطناعية فيها انقطاعات عشوائية وضوضاء متغيرة، ثم يُختبر على أحداث جديدة لم يرها. الفئات تُشتق من احتمال النموذج ومن اكتمال البيانات وتوافقها.</p>
+ <div class="row pn"><label class="f" style="margin:0;flex:1;min-width:220px">السيناريو<select id="ai-scn"></select></label><button class="go" id="ai-run">درّب واختبر</button></div>
+ <div class="kpis" id="ai-kpi"></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+  <div><h3>منحنى خسارة التدريب</h3><div class="fig sm"><svg id="ai-loss"></svg></div></div>
+  <div><h3>معايرة الثقة</h3><div class="fig sm"><svg id="ai-cal"></svg></div><p class="cap">الخط القطري معايرة مثالية: حين يقول النموذج 70٪ يكون الهدف حقيقياً في 70٪ من الحالات.</p></div>
+  <div><h3>توزيع الفئات</h3><div class="bars" id="ai-cats"></div></div>
+  <div><h3>مصفوفة الالتباس</h3><div class="scroll"><table id="ai-cm"></table></div></div>
+  <div><h3>وزن كل مصدر في القرار</h3><div class="bars" id="ai-w"></div></div>
+ </div>
+ <h3>عينة من النتائج</h3>
+ <div class="scroll"><table id="ai-tab" class="stack"></table></div>
+</div></section>
+
+<!-- 4. الذاكرة -->
+<section class="scr band" id="memory"><div class="wrap">
+ <h2>الذاكرة الذكية عند انقطاع مصدر البيانات</h2>
+ <p class="lead">مرشح كالمان يتابع جسماً افتراضياً بوحدات مسافة مجردة. عند الانقطاع يكتشف النظام غياب الرسائل، ويحتفظ بالسجل، ويعرض تقديراً إحصائياً مع منطقة عدم يقين تتسع. حين تتجاوز المنطقة الحد يعلن أن الموقع «غير معروف». عند عودة البيانات يقارن التقدير بها.</p>
+ <div class="grid">
+  <div class="pn">
+   <label class="f">بداية الانقطاع (ث) <output id="o-s"></output><input type="range" id="m-s" min="20" max="150" step="1" value="80"></label>
+   <label class="f">مدة الانقطاع (ث) <output id="o-l"></output><input type="range" id="m-l" min="5" max="120" step="1" value="45"></label>
+   <label class="f">شدة مناورة الجسم <output id="o-man"></output><input type="range" id="m-man" min="0" max="3" step="0.1" value="1"></label>
+   <label class="f">افتراض المرشح عن المناورة <output id="o-q"></output><input type="range" id="m-q" min="0" max="3" step="0.1" value="1"></label>
+   <label class="f">ضوضاء القياس <output id="o-sig"></output><input type="range" id="m-sig" min="0.05" max="1" step="0.05" value="0.3"></label>
+   <label class="f">مهلة اكتشاف الانقطاع (ث) <output id="o-k"></output><input type="range" id="m-k" min="1" max="10" step="1" value="3"></label>
+   <label class="f">حد «غير معروف» لنصف قطر 95٪ <output id="o-ur"></output><input type="range" id="m-ur" min="1" max="20" step="0.5" value="6"></label>
+   <label class="f">بذرة المثال <output id="o-seed"></output><input type="range" id="m-seed" min="1" max="50" step="1" value="7"></label>
+   <button class="go" id="m-run">شغّل 300 تجربة</button>
+  </div>
+  <div>
+   <div class="fig tall"><svg id="m-fig"></svg></div>
+   <div class="legend"><span style="--c:#e6f1eb">المسار الحقيقي (يُكشف بعد التجربة فقط)</span><span style="--c:#25c26e">تقدير المرشح</span><span style="--c:#f0c35a">منطقة 95٪ أثناء الانقطاع</span><span style="--c:#ff6b4a">آخر قيمة محفوظة (بديل ساذج)</span><span style="--c:#5cc8ff">القياسات</span></div>
+   <h3>حالة النظام لحظة بلحظة</h3>
+   <div class="strip" id="m-strip"></div>
+   <div class="legend"><span style="--c:#25c26e">متصل</span><span style="--c:#5cc8ff">تأخر رسالة</span><span style="--c:#f0c35a">انقطاع مكتشف: تقدير مع عدم يقين</span><span style="--c:#ff6b4a">غير معروف</span></div>
+  </div>
+ </div>
+ <div class="kpis" id="m-kpi"></div>
+ <h3>الخطأ مع الزمن في المثال</h3>
+ <div class="fig sm"><svg id="m-err"></svg></div>
+ <h3>نتائج 300 تجربة</h3>
+ <div class="scroll"><table id="m-tab"></table></div>
+</div></section>
+
+<!-- 5. المغناطيسي -->
+<section class="scr band" id="mag"><div class="wrap">
+ <h2>قياس الضوضاء المغناطيسية</h2>
+ <p class="lead">يُقاس مجال مغناطيسي ثنائي القطب يمر به جسم افتراضي، فوق ضوضاء الجهاز والبيئة وتغيرات المجال الأرضي وانجراف الحرارة. المجال يضعف مع مكعب المسافة، وهذه حقيقة فيزيائية تحكم النتيجة.</p>
+ <div class="grid">
+  <div class="pn">
+   <label class="f">نوع الجهاز<select id="g-sens"><option value="fg">Fluxgate (نحو 10 بيكوتسلا/√هرتز)</option><option value="op">مضخوخ بصرياً OPM (نحو 0.3 بيكوتسلا/√هرتز)</option><option value="mems">MEMS تجاري (نحو 30 نانوتسلا/√هرتز)</option></select></label>
+   <label class="f">البيئة<select id="g-env"><option value="rural">ريفية هادئة</option><option value="sub" selected>ضواحٍ</option><option value="urban">حضرية</option></select></label>
+   <label class="chk"><input type="checkbox" id="g-storm"> عاصفة مغناطيسية أرضية</label>
+   <label class="f">العزم المغناطيسي للجسم (أمبير·م²) <output id="o-mm"></output><input type="range" id="g-mm" min="-2" max="4" step="0.1" value="0"></label>
+   <label class="f">أقرب مسافة (م) <output id="o-md"></output><input type="range" id="g-md" min="1" max="500" step="1" value="30"></label>
+   <label class="f">السرعة (م/ث) <output id="o-mv"></output><input type="range" id="g-mv" min="2" max="100" step="1" value="20"></label>
+   <label class="f">انجراف حراري (نانوتسلا/°م) <output id="o-tc"></output><input type="range" id="g-tc" min="0" max="2" step="0.05" value="0.2"></label>
+   <button class="go" id="mg-run">قِس وشغّل 840 تجربة</button>
+  </div>
+  <div>
+   <div class="fig mid"><svg id="mg-ts"></svg></div>
+   <p class="cap">الخام بعد طرح المجال الأرضي الثابت (رمادي)، وبعد مرشح يطابق مدة مرور الجسم (أخضر). الخط المتقطع عتبة 5σ. الجسم يمر في الثانية 60.</p>
+   <div class="kpis" id="mg-kpi"></div>
+  </div>
+ </div>
+ <h3>أقصى مدى رصد نظري حسب العزم والبيئة</h3>
+ <div class="fig mid"><svg id="mg-rng"></svg></div>
+ <p class="cap">المحوران لوغاريتميان. الرصد عند تجاوز الإشارة 5 أضعاف ضوضاء ما بعد الترشيح المقاسة في المحاكاة.</p>
+ <h3>احتمال الرصد مقابل المسافة (60 تجربة لكل مسافة)</h3>
+ <div class="bars" id="mg-pd"></div>
+ <h3>ما الذي يقيسه الجهاز؟</h3>
+ <div class="scroll"><table class="stack" id="mg-facts"></table></div>
+</div></section>
+
+<!-- 6. المقارنة -->
+<section class="scr band" id="compare"><div class="wrap">
+ <h2>مقارنة النتائج عبر السيناريوهات</h2>
+ <p class="lead">السيناريوهات كلها تُختبر على الأحداث الاصطناعية نفسها (اختبار مزدوج)، فيكون الفرق بينها ناتجاً عن المصادر لا عن الحظ. الفترات بين قوسين فترات ثقة 95٪.</p>
+ <div class="row pn">
+  <label class="f" style="margin:0;width:180px">أحداث لكل بذرة<input type="number" id="c-n" min="200" max="8000" step="100" value="2000"></label>
+  <label class="f" style="margin:0;width:140px">عدد البذور<input type="number" id="c-r" min="1" max="10" step="1" value="5"></label>
+  <button class="go" id="c-run">شغّل المقارنة</button>
+ </div>
+ <div class="scroll"><table id="c-tab"></table></div>
+ <h3>معدل الاكتشاف ومعدل الإنذار الكاذب</h3>
+ <div class="bars" id="c-bars"></div>
+ <h3>هل تضيف كل فكرة شيئاً؟</h3>
+ <p class="cap">صافي الفائدة = معدل الاكتشاف − معدل الإنذار الكاذب. «تحسن مثبت» يعني أن فترة الثقة لفرق صافي الفائدة كلها فوق نصف نقطة مئوية.</p>
+ <div class="scroll"><table id="c-gain" class="stack"></table></div>
+</div></section>
+
+<!-- 7. التقرير -->
+<section class="scr band" id="report"><div class="wrap">
+ <div class="row noprint" style="margin-bottom:14px"><button class="go" id="r-pdf">تصدير PDF</button><button class="ghost" id="r-copy">نسخ نص التقرير</button><span class="cap" id="r-msg"></span></div>
+ <p class="cap noprint">إن لم تفتح نافذة الطباعة داخل العارض، افتح الملف في متصفحك واختر «حفظ بصيغة PDF». التقرير يُبنى من آخر نتائج محسوبة.</p>
+ <div class="pn noprint" style="margin-bottom:14px"><h3 style="margin-top:0">افتراضات تكلفة النموذج البحثي الأولي (قابلة للتعديل، بالريال)</h3><div class="scroll"><table id="r-cost"></table></div></div>
+ <article id="rep"></article>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">محاكاة بحثية تعليمية. لا تحتوي بيانات حقيقية أو عسكرية، ولا تحاكي توجيه أو اعتراض أي شيء، ولا تمثل قدرة تشغيلية.</div></footer>
+
+<script>
+{
+const D=Math.PI/180,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nf={};const f=(x,d=1)=>{if(!Number.isFinite(x))return'—';nf[d]??=new Intl.NumberFormat('ar-u-nu-latn',{maximumFractionDigits:d,minimumFractionDigits:d});return nf[d].format(x)};
+const pc=(x,d=1)=>Number.isFinite(x)?f(x*100,d)+'٪':'—';
+const pp=(x,d=1)=>`<span dir="ltr">${x>=0?'+':'−'}${f(Math.abs(x*100),d)}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gs=r=>Math.sqrt(-2*Math.log(r()||1e-12))*Math.cos(2*Math.PI*r());
+const v=id=>{const e=document.getElementById(id);return e.type==='checkbox'?e.checked:e.type==='range'||e.type==='number'?+e.value:e.value};
+const S={compute:0};
+const tick=()=>new Promise(r=>setTimeout(r,0));
+const timed=(fn)=>{const t=performance.now();const o=fn();S.compute+=performance.now()-t;return o};
+
+/* حفظ الإعدادات محلياً */
+const KEY='falcon-eye-settings-v1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const[k,val]of Object.entries(s)){const e=document.getElementById(k);if(e){if(e.type==='checkbox')e.checked=val;else e.value=val}}}catch(e){}
+function saveSet(){try{const o={};$$('input,select').forEach(e=>{if(e.id&&!e.id.startsWith('cost'))o[e.id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+addEventListener('change',saveSet);
+
+/* مخرجات المنزلقات */
+const OUT={'g-h':x=>f(x,0),'g-inc':x=>f(x,0),'g-pl':x=>f(x,0),'g-per':x=>f(x,0),'g-eps':x=>f(x,0),'g-ifov':x=>f(x,0),'s-noise':x=>'×'+f(x,1),'s-conf':x=>pc(x,0),'s-gcov':x=>pc(x,0),'s-msp':x=>f(x,0),'s-tau':x=>f(x,2),'m-s':x=>f(x,0),'m-l':x=>f(x,0),'m-man':x=>f(x,1),'m-q':x=>f(x,1),'m-sig':x=>f(x,2),'m-k':x=>f(x,0),'m-ur':x=>f(x,1),'m-seed':x=>f(x,0),'g-mm':x=>{const m=10**x;return m<1?f(m,2):f(m,m<10?1:0)},'g-md':x=>f(x,0),'g-mv':x=>f(x,0),'g-tc':x=>f(x,2)};
+const outs=()=>{for(const[k,fn]of Object.entries(OUT)){const o=document.getElementById('o-'+k.split('-')[1]);if(o)o.textContent=fn(v(k))}};
+for(const k of Object.keys(OUT))document.getElementById(k).addEventListener('input',outs);
+
+/* أدوات الرسم */
+function chart(el,fn){el._fn=fn;const go=()=>{const W=el.clientWidth,H=el.clientHeight;if(W>0&&H>0)el.innerHTML=fn(W,H)};if(!el._ro){el._ro=new ResizeObserver(()=>{const W=el.clientWidth,H=el.clientHeight;if(W>0&&H>0)el.innerHTML=el._fn(W,H)});el._ro.observe(el)}go()}
+function axes(W,H,x0,x1,y0,y1,o={}){const m={l:o.ml??46,r:12,t:12,b:28};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const lx=o.logx,ly=o.logy,tx=x=>lx?Math.log10(x):x,ty=y=>ly?Math.log10(y):y;
+ const X=x=>m.l+(tx(x)-tx(x0))/(tx(x1)-tx(x0))*iw,Y=y=>m.t+ih-(ty(y)-ty(y0))/(ty(y1)-ty(y0))*ih;
+ let g='';const nx=o.nx??(W<520?3:6),ny=o.ny??4;
+ const yv=ly?Array.from({length:Math.round(ty(y1)-ty(y0))+1},(_,i)=>10**(ty(y0)+i)):Array.from({length:ny+1},(_,i)=>y0+(y1-y0)*i/ny);
+ const xv=lx?Array.from({length:Math.round(tx(x1)-tx(x0))+1},(_,i)=>10**(tx(x0)+i)):Array.from({length:nx+1},(_,i)=>x0+(x1-x0)*i/nx);
+ for(const val of yv)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(val)}" y2="${Y(val)}" stroke="#1f3d30"/><text x="${m.l-6}" y="${Y(val)+4}" text-anchor="end" fill="#95b8a6" font-size="11">${o.fy?o.fy(val):f(val,0)}</text>`;
+ if(W>=320)for(const val of xv)g+=`<text x="${X(val)}" y="${H-9}" text-anchor="middle" fill="#95b8a6" font-size="11">${o.fx?o.fx(val):f(val,0)}</text>`;
+ return{X,Y,g,m,iw,ih}}
+const poly=(pts,c,w=2,extra='')=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" ${extra} points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+const bar=(lab,val,max,col,txt)=>`<div class="b"><span>${lab}</span><span class="t"><i style="width:${Math.max(0,Math.min(100,val/max*100))}%;background:${col}"></i></span><span class="n">${txt}</span></div>`;
+const kpi=(l,val,cls='')=>`<div class="kpi ${cls}"><div class="v">${val}</div><div class="l">${l}</div></div>`;
+function wilson(k,n){if(!n)return[NaN,NaN];const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[c-h,c+h]}
+
+/* ===== 1. المدارات ===== */
+const RE=6371,MU=398600.4418,WE=7.2921159e-5;
+const KSA=[[34.9,29.4],[36.1,29.2],[37.5,30],[38,31.5],[39.2,32.2],[40.4,31.9],[42.1,31.1],[44.7,29.2],[46.6,29.1],[47.4,29],[48.4,28.5],[48.8,27.7],[49.6,26.8],[50.1,26.2],[50.6,25],[51,24.6],[51.6,24.2],[52.6,22.9],[55.2,22.7],[55.7,22],[55,20],[52,19],[49.1,18.6],[48.2,18.2],[47,17],[46.4,17.2],[45.2,17.4],[43.4,17.5],[43.1,16.8],[42.8,16.4],[42.6,16.8],[41.8,17.8],[40.9,19.5],[39.6,20.8],[39.1,21.8],[38.5,23.6],[37.5,24.3],[37.1,25.1],[36.2,26.6],[35.1,28.1],[34.6,28.1]];
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const GRID=[];for(let la=16.5;la<=32;la+=1.25)for(let lo=34.5;lo<=56;lo+=1.25)if(inPoly(lo,la,KSA))GRID.push([lo*D,la*D]);
+const GV=GRID.map(([lo,la])=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]);
+function constel(p){const sats=[],N=p.pl*p.per;for(let i=0;i<p.pl;i++)for(let j=0;j<p.per;j++)sats.push({raan:2*Math.PI*i/p.pl,u0:2*Math.PI*j/p.per+2*Math.PI*i/N});
+ const a=RE+p.h,n=Math.sqrt(MU/a**3),e=p.eps*D,lam=Math.acos(RE*Math.cos(e)/a)-e;return{sats,a,n,lam,inc:p.inc*D,period:2*Math.PI/n}}
+function subpt(s,C,t){const u=s.u0+C.n*t,lat=Math.asin(Math.sin(C.inc)*Math.sin(u)),lon=Math.atan2(Math.cos(C.inc)*Math.sin(u),Math.cos(u))+s.raan-WE*t;return[lon,lat]}
+function covered(C,t){const cl=Math.cos(C.lam),sv=C.sats.map(s=>{const[lo,la]=subpt(s,C,t);return[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]});return GV.map(g=>sv.some(s=>s[0]*g[0]+s[1]*g[1]+s[2]*g[2]>cl))}
+function coverage(p){const C=constel(p),steps=1440,dt=60,frac=new Float32Array(steps),run=new Int32Array(GRID.length),maxG=new Int32Array(GRID.length),on=new Int32Array(GRID.length),gaps=[];let zero=0;
+ for(let k=0;k<steps;k++){const cv=covered(C,k*dt);let c=0;cv.forEach((x,i)=>{if(x){c++;on[i]++;if(run[i]>0){gaps.push(run[i]);run[i]=0}}else{run[i]++;if(run[i]>maxG[i])maxG[i]=run[i]}});frac[k]=c/GRID.length;if(!c)zero++}
+ const covMean=on.reduce((a,b)=>a+b,0)/(GRID.length*steps),gsd=p.h*1000*p.ifov*1e-6,daylit=p.sen==='op'?.5:1,cloud=.85;
+ return{p,C,frac,covMean,zero:zero/steps,maxGap:Math.max(...maxG),meanGap:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:steps,gsd,fill2:Math.min(1,(2/gsd)**2),avail:covMean*daylit*cloud,n:C.sats.length,fp:C.lam*RE}}
+const gp=()=>({h:v('g-h'),inc:v('g-inc'),pl:v('g-pl'),per:v('g-per'),eps:v('g-eps'),sen:v('g-sen'),ifov:v('g-ifov')});
+function runOrbit(){const p=gp();S.orbit=timed(()=>coverage(p));S.orbit1=timed(()=>coverage({...p,pl:1,per:1}));renderOrbit()}
+function renderOrbit(){const O=S.orbit,O1=S.orbit1;
+ $('#g-kpi').innerHTML=kpi('متوسط تغطية المملكة',pc(O.covMean),O.covMean>.9?'ok':O.covMean<.5?'al':'un')+kpi('زمن بلا أي تغطية',pc(O.zero),O.zero>0?'al':'ok')+kpi('أطول فجوة عند أسوأ نقطة',f(O.maxGap,0)+' د','un')+kpi('متوسط مدة الفجوة',f(O.meanGap,0)+' د')+kpi('دقة البكسل الأرضية',f(O.gsd,1)+' م')+kpi('امتلاء البكسل بجسم 2 م',pc(O.fill2,1),O.fill2<.25?'al':'')+kpi('زمن الدورة',f(O.C.period/60,0)+' د')+kpi('نصف قطر بصمة الرصد',f(O.fp,0)+' كم');
+ chart($('#g-line'),(W,H)=>{const A=axes(W,H,0,24,0,1,{fy:y=>pc(y,0),fx:x=>f(x,0)});let z='';for(let k=0;k<1440;k++)if(O.frac[k]===0)z+=`<rect x="${A.X(k/60)}" y="${A.m.t}" width="${Math.max(1,A.iw/1440)}" height="${A.ih}" fill="#ff6b4a" opacity=".35"/>`;
+  const pts=Array.from(O.frac,(y,k)=>[A.X(k/60),A.Y(y)]);return A.g+z+`<path d="M${A.X(0)},${A.Y(0)} L${pts.map(q=>q.join(',')).join(' L')} L${A.X(1439/60)},${A.Y(0)}Z" fill="#25c26e" opacity=".18"/>`+poly(pts,'#25c26e',1.5)});
+ const rows=[['عدد الأقمار',O1.n,O.n,0],['متوسط التغطية',O1.covMean,O.covMean,'p'],['زمن بلا أي تغطية',O1.zero,O.zero,'p'],['أطول فجوة (دقيقة)',O1.maxGap,O.maxGap,0],['متوسط الفجوة (دقيقة)',O1.meanGap,O.meanGap,0],['توفر فعلي بعد الليل والغيوم',O1.avail,O.avail,'p']];
+ $('#g-cmp').innerHTML='<thead><tr><th>المؤشر</th><th class="n">قمر واحد</th><th class="n">الكوكبة</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[3]==='p'?pc(r[1]):f(r[1],0)}</td><td class="n">${r[3]==='p'?pc(r[2]):f(r[2],0)}</td></tr>`).join('')+'</tbody>';
+ $('#g-note').innerHTML=`<span class="tag fact">حقيقة</span> القمر في المدار المنخفض يمر فوق نقطة ما دقائق قليلة في كل دورة، فالتغطية المستمرة تحتاج عشرات الأقمار. <span class="tag fact">حقيقة</span> بيانات الأقمار العامة (مثل Sentinel-2) تعود للنقطة نفسها كل بضعة أيام وتصل بعد ساعات، فهي للتحليل لا للإنذار اللحظي. <span class="tag hyp">فرضية مختبرة</span> رصد جسم صغير من المدار: بدقة ${f(O.gsd,1)} م يملأ جسم بطول 2 م نحو ${pc(O.fill2,1)} من بكسل واحد، فإشارته ضعيفة جداً أمام الخلفية.`;
+ G.t=0;$('#g-t').value=0;drawGlobe()}
+
+/* رسم الكرة */
+const G={t:0,play:false,last:0},STARS=(()=>{const r=rng(5);return Array.from({length:160},()=>[r(),r(),r()*1.3])})();
+function drawGlobe(){const cv=$('#globe-cv'),W=cv.clientWidth,H=cv.clientHeight;if(!W||!S.orbit)return;const dpr=devicePixelRatio||1;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);const O=S.orbit,C=O.C,t=G.t*60;
+ const R=Math.min(W,H)*.34,cx=W/2,cy=H/2,l0=45*D,p0=24*D,sp0=Math.sin(p0),cp0=Math.cos(p0);
+ const pr=(lon,lat,rr=1)=>{const cl=Math.cos(lat),dl=lon-l0;return[cx+R*rr*cl*Math.sin(dl),cy-R*rr*(cp0*Math.sin(lat)-sp0*cl*Math.cos(dl)),sp0*Math.sin(lat)+cp0*cl*Math.cos(dl)]};
+ c.fillStyle='#9fb';for(const[x,y,s]of STARS){c.globalAlpha=.25+s*.3;c.fillRect(x*W,y*H,s,s)}c.globalAlpha=1;
+ const gr=c.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);gr.addColorStop(0,'#1b4a63');gr.addColorStop(.7,'#0c2533');gr.addColorStop(1,'#061219');c.fillStyle=gr;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
+ c.strokeStyle='rgba(92,200,255,.35)';c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,R+2,0,7);c.stroke();
+ c.strokeStyle='rgba(150,190,170,.14)';c.lineWidth=1;
+ const seg=(pts)=>{c.beginPath();let pen=false;for(const[x,y,z]of pts){if(z>0){pen?c.lineTo(x,y):c.moveTo(x,y);pen=true}else pen=false}c.stroke()};
+ for(let la=-75;la<=75;la+=15)seg(Array.from({length:73},(_,i)=>pr((i*5-180)*D,la*D)));
+ for(let lo=-180;lo<180;lo+=15)seg(Array.from({length:37},(_,i)=>pr(lo*D,(i*5-90)*D)));
+ c.beginPath();KSA.forEach(([lo,la],i)=>{const[x,y]=pr(lo*D,la*D);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fillStyle='rgba(0,108,53,.55)';c.fill();c.strokeStyle='#25c26e';c.lineWidth=1.2;c.stroke();
+ const cvd=covered(C,t);GRID.forEach(([lo,la],i)=>{const[x,y]=pr(lo,la);c.fillStyle=cvd[i]?'#7dffb5':'#3a4b43';c.beginPath();c.arc(x,y,cvd[i]?2.6:1.8,0,7);c.fill()});
+ const rr=C.a/RE;
+ for(const s of C.sats){const[lo,la]=subpt(s,C,t);
+  c.strokeStyle='rgba(92,200,255,.18)';c.lineWidth=1;seg(Array.from({length:31},(_,i)=>{const[a,b]=subpt(s,C,t+i*60);return pr(a,b)}));
+  const fpp=Array.from({length:41},(_,i)=>{const b=i/40*2*Math.PI,l2=Math.asin(Math.sin(la)*Math.cos(C.lam)+Math.cos(la)*Math.sin(C.lam)*Math.cos(b)),o2=lo+Math.atan2(Math.sin(b)*Math.sin(C.lam)*Math.cos(la),Math.cos(C.lam)-Math.sin(la)*Math.sin(l2));return pr(o2,l2)});
+  if(fpp.some(q=>q[2]>0)){c.strokeStyle='rgba(92,200,255,.55)';seg(fpp)}
+  const[x,y,z]=pr(lo,la,rr);if(z>0||Math.hypot(x-cx,y-cy)>R){c.fillStyle='#5cc8ff';c.beginPath();c.arc(x,y,3.2,0,7);c.fill()}}
+ const hh=Math.floor(G.t/60),mm=Math.floor(G.t%60);$('#o-t').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+ c.fillStyle='#e6f1eb';c.font='13px "IBM Plex Sans Arabic",sans-serif';c.textAlign='left';c.direction='ltr';c.fillText(`${C.sats.length} sat · ${f(O.p.h,0)} km · i ${f(O.p.inc,0)}°`,12,H-12)}
+new ResizeObserver(()=>drawGlobe()).observe($('#globe-cv'));
+$('#g-t').addEventListener('input',()=>{G.t=v('g-t');drawGlobe()});
+const anim=(ts)=>{if(!G.play)return;const dt=G.last?Math.min(100,ts-G.last):16;G.last=ts;G.t=(G.t+dt/1000*2)%1440;$('#g-t').value=Math.floor(G.t);drawGlobe();requestAnimationFrame(anim)};
+$('#g-play').addEventListener('click',()=>{G.play=!G.play;G.last=0;$('#g-play').textContent=G.play?'إيقاف الحركة':'تشغيل الحركة';if(G.play)requestAnimationFrame(anim)});
+$('#g-run').addEventListener('click',()=>{runOrbit();invalidate()});
+
+/* ===== 2-3. المصادر والتصنيف ===== */
+const DET=['radar','ground','space','passive','mag'],SN={radar:'رادار اصطناعي',ground:'مستشعرات أرضية',space:'فضائي LEO',passive:'سلبي RF',mag:'مغناطيسي',env:'بيئي وطقسي'};
+const CL=[['low','جسم منخفض الارتفاع',1,.25],['mid','جسم متوسط الارتفاع',1,.15],['clut','تشويش: طيور أو طقس',0,.4],['coop','طائرة مدنية متعاونة',0,.2]];
+const CP={low:{pr:.55,ps:1.2,gd:.85,gs:1.5,hm:2,ht:.35,em:.15,lm:-.5,alt:[30,300]},mid:{pr:.95,ps:1.4,gd:.45,gs:1,hm:6,ht:.6,em:.25,lm:1,alt:[1000,5000]},clut:{pr:.6,ps:-.6,gd:.35,gs:-1,hm:1,ht:.1,em:0,lm:-4,alt:[10,1500]},coop:{pr:.97,ps:0,gd:.55,gs:-.4,hm:40,ht:.9,em:.95,lm:3,alt:[3000,11000]}};
+const CATS=[['غير مكتملة','#8c9a93'],['متعارضة','#f0c35a'],['إنذار محتمل','#ff6b4a'],['إنذار كاذب مرجّح','#5cc8ff'],['موثوقة: لا تهديد','#25c26e']];
+function genEv(r){let u=r(),ci=0;for(;ci<3;ci++){u-=CL[ci][3];if(u<0)break}const R=new Float64Array(14),Gs=new Float64Array(7);for(let i=0;i<14;i++)R[i]=r();for(let i=0;i<7;i++)Gs[i]=gs(r);return{ci,c:CL[ci][0],pos:CL[ci][2],R,G:Gs}}
+function observe(ev,cfg,E){const P=CP[ev.c],R=ev.R,Gs=ev.G,nm=cfg.noise||1,deg=1/(1+.35*(nm-1)),neg=!ev.pos,o={};
+ const pdR=ev.c==='clut'?Math.min(.95,P.pr*Math.sqrt(nm)):P.pr*deg;o.radar={a:1,d:R[0]<pdR?1:0,z:P.ps+Gs[0]*.8*nm};
+ const pdG=ev.c==='clut'?Math.min(.9,P.gd*Math.sqrt(nm)):P.gd*deg;o.ground={a:R[1]<cfg.gcov?1:0,d:R[2]<pdG?1:0,z:P.gs+Gs[1]*.8*nm};
+ const fill=Math.min(1,(P.hm/E.gsd)**2),pdS=ev.c==='clut'?.08*nm:(1-Math.exp(-4*P.ht*fill))*deg;o.space={a:R[3]<E.spaceAvail?1:0,d:R[4]<pdS?1:0,z:P.ht*fill*4+Gs[2]*.25*nm};
+ const emit=R[5]<P.em;o.passive={a:1,d:emit?(R[6]<.9?1:0):(R[6]<.03*nm?1:0),z:(emit?(ev.c==='coop'?-2:1.2):0)+Gs[3]*.6*nm};
+ const rh=Math.sqrt(R[7])*E.magSpacing/2,alt=P.alt[0]+R[8]*(P.alt[1]-P.alt[0]),rr=Math.hypot(rh,alt),m=10**(P.lm+.4*Gs[4]),B=100*m/rr**3,zm=B/E.magSig+Gs[5];o.mag={a:1,d:zm>5?1:0,z:Math.max(-3,Math.min(8,zm)),B,rr};
+ o.env={a:1,z:(ev.c==='clut'?.7:0)+Gs[6]*.6};return o}
+function feats(ev,cfg,E,dropR){const o=observe(ev,cfg,E),used=[],x=[];
+ for(const s of DET){let a=cfg.use.includes(s)&&!cfg.out.includes(s)&&o[s].a===1;if(a&&dropR&&dropR()<cfg.drop)a=false;if(a)used.push(s);o[s].on=a}
+ let flip=null;if(ev.R[9]<(cfg.conf||0)&&used.length){flip=used[Math.floor(ev.R[10]*used.length)];o[flip].d=1-o[flip].d;o[flip].z=-o[flip].z}
+ for(const s of DET){const a=o[s].on?1:0;x.push(a,a*o[s].d,a*Math.max(-4,Math.min(8,o[s].z)))}
+ const ea=cfg.use.includes('env')&&!cfg.out.includes('env')?1:0;x.push(ea,ea*o.env.z,1);return{x,o,used,flip,ea}}
+const pred=(w,x)=>{let s=0;for(let j=0;j<x.length;j++)s+=w[j]*x[j];return 1/(1+Math.exp(-s))};
+function trainLR(X,y,ep=220){const n=X.length,d=X[0].length,w=new Float64Array(d),m=new Float64Array(d),q=new Float64Array(d),loss=[];
+ for(let e=1;e<=ep;e++){const g=new Float64Array(d);let L=0;for(let i=0;i<n;i++){const xi=X[i];let s=0;for(let j=0;j<d;j++)s+=w[j]*xi[j];const p=1/(1+Math.exp(-s));L-=y[i]?Math.log(p+1e-12):Math.log(1-p+1e-12);const r=p-y[i];for(let j=0;j<d;j++)g[j]+=r*xi[j]}
+  for(let j=0;j<d;j++){const gj=g[j]/n+1e-3*w[j];m[j]=.9*m[j]+.1*gj;q[j]=.999*q[j]+.001*gj*gj;w[j]-=.06*(m[j]/(1-.9**e))/(Math.sqrt(q[j]/(1-.999**e))+1e-8)}loss.push(L/n)}return{w,loss}}
+function envE(){const O=S.orbit;return{spaceAvail:O?O.avail:.3,gsd:O?O.gsd:11,magSig:S.mag?S.mag.sigma:3,magSpacing:v('s-msp')}}
+const MODELS={};
+function getModel(seed,E,gcov){const key=[seed,E.spaceAvail.toFixed(4),E.gsd.toFixed(3),E.magSig.toFixed(4),E.magSpacing,gcov].join('|');if(MODELS[key])return MODELS[key];
+ const r=rng(90000+seed*104729),dr=rng(7+seed),X=[],y=[];for(let i=0;i<5000;i++){const ev=genEv(r),cfg={use:[...DET,'env'],out:[],noise:1+2*dr(),conf:dr()<.5?0:.2,gcov,drop:.3};X.push(feats(ev,cfg,E,dr).x);y.push(ev.pos)}
+ return MODELS[key]=timed(()=>trainLR(X,y))}
+function categorize(F,p,tau){const n=F.used.length,det=F.used.filter(s=>F.o[s].d).length;if(n<2)return 0;if(det>0&&det<n&&Math.min(det,n-det)/n>=1/3&&p>.25&&p<.75)return 1;if(p>=tau)return 2;if(det>0)return 3;return 4}
+function evalCfg(cfg,{N,R,tau,E,keep=0}){const res={tp:0,fn:0,fp:0,tn:0,brier:0,ent:0,av:0,avn:0,cats:[0,0,0,0,0],ms:0,n:0,alarm:[],truth:[],cal:Array.from({length:10},()=>[0,0,0]),det:{},samples:[],imp:{}};
+ for(const s of DET)res.det[s]={on:0,n:0,dp:0,np:0,dn:0,nn:0};
+ for(let k=0;k<R;k++){const M=getModel(k,E,cfg.gcov),r=rng(1000+k*7919),evs=Array.from({length:N},()=>genEv(r));
+  const t0=performance.now(),out=evs.map(ev=>{const F=feats(ev,cfg,E,null),p=pred(M.w,F.x);return[F,p,categorize(F,p,tau)]});res.ms+=performance.now()-t0;
+  out.forEach(([F,p,c],i)=>{const ev=evs[i],al=p>=tau?1:0;res.n++;res.alarm.push(al);res.truth.push(ev.pos);
+   if(ev.pos)al?res.tp++:res.fn++;else al?res.fp++:res.tn++;res.brier+=(p-ev.pos)**2;const h=p>1e-9&&p<1-1e-9?-(p*Math.log2(p)+(1-p)*Math.log2(1-p)):0;res.ent+=h;res.cats[c]++;
+   const b=Math.min(9,Math.floor(p*10));res.cal[b][0]+=p;res.cal[b][1]+=ev.pos;res.cal[b][2]++;
+   for(const s of cfg.use)if(DET.includes(s)){res.avn++;const d=res.det[s];d.n++;if(F.o[s].on){res.av++;d.on++;if(ev.pos){d.np++;d.dp+=F.o[s].d}else{d.nn++;d.dn+=F.o[s].d}}}
+   if(k===0&&i<keep)res.samples.push({ev,F,p,c})})}
+ const P=res.tp+res.fn,Nn=res.fp+res.tn;Object.assign(res,{dr:res.tp/P,far:res.fp/Nn,acc:(res.tp+res.tn)/res.n,brier:res.brier/res.n,ent:res.ent/res.n,avail:res.avn?res.av/res.avn:NaN,us:res.ms*1000/res.n,drCI:wilson(res.tp,P),farCI:wilson(res.fp,Nn),P,Nn});return res}
+function pairJ(A,B){const T=A.truth;let np=0,nn=0,bp=0,cp=0,bn=0,cn=0;for(let i=0;i<T.length;i++){const a=A.alarm[i],b=B.alarm[i];if(T[i]){np++;if(a&&!b)bp++;if(!a&&b)cp++}else{nn++;if(a&&!b)bn++;if(!a&&b)cn++}}
+ const dDR=(cp-bp)/np,dFA=(cn-bn)/nn,v1=((bp+cp)-(cp-bp)**2/np)/np**2,v2=((bn+cn)-(cn-bn)**2/nn)/nn**2,dJ=dDR-dFA,se=Math.sqrt(Math.max(0,v1+v2));return{dDR,dFA,dJ,lo:dJ-1.96*se,hi:dJ+1.96*se}}
+const verdict=g=>g.lo>.005?['تحسن مثبت','good']:g.hi<-.005?['تراجع مثبت','bad']:Math.abs(g.dJ)<.01&&g.lo>-.02&&g.hi<.02?['لا فرق عملي','mid']:['غير حاسم','mid'];
+const ALL=['radar','ground','space','passive','env'];
+const SCN=[{id:'s1',n:'مصدر واحد (رادار)',use:['radar']},{id:'s2',n:'مصدران (رادار + أرضي)',use:['radar','ground']},{id:'s3',n:'دمج عدة مصادر',use:ALL},{id:'s4',n:'انقطاع مصدر (الرادار)',use:ALL,out:['radar']},{id:'s5',n:'انقطاع عدة مصادر (رادار وأرضي)',use:ALL,out:['radar','ground']},{id:'s6',n:'ضوضاء مرتفعة ×3',use:ALL,noise:3},{id:'s7',n:'بيانات متعارضة 25٪',use:ALL,conf:.25},{id:'s8',n:'دمج + مغناطيسي تجريبي',use:[...ALL,'mag']},{id:'a1',n:'دمج بدون الفضائي',use:ALL.filter(x=>x!=='space'),abl:1},{id:'a2',n:'دمج بدون السلبي',use:ALL.filter(x=>x!=='passive'),abl:1}];
+const mkCfg=sc=>({use:sc.use,out:sc.out||[],noise:sc.noise||1,conf:sc.conf||0,gcov:v('s-gcov'),drop:0});
+$('#ai-scn').innerHTML=SCN.map(s=>`<option value="${s.id}">${s.n}</option>`).join('')+'<option value="custom">السيناريو المخصص من لوحة المصادر</option>';$('#ai-scn').value='s3';
+const customCfg=()=>({use:[...DET,'env'].filter(s=>v('u-'+s)),out:[...DET,'env'].filter(s=>v('x-'+s)),noise:v('s-noise'),conf:v('s-conf'),gcov:v('s-gcov'),drop:0});
+$('#src-use').innerHTML=[...DET,'env'].map(s=>`<label class="chk"><input type="checkbox" id="u-${s}" ${s!=='mag'?'checked':''}> ${SN[s]}</label>`).join('');
+$('#src-out').innerHTML=`<div class="two">${[...DET,'env'].map(s=>`<label class="chk"><input type="checkbox" id="x-${s}"> ${SN[s]}</label>`).join('')}</div>`;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of Object.keys(s))if(/^[ux]-/.test(k)){const e=document.getElementById(k);if(e)e.checked=s[k]}}catch(e){}
+
+function runSources(){const E=envE(),tau=v('s-tau'),cfg=customCfg();const r=evalCfg(cfg,{N:1500,R:3,tau,E,keep:60});S.custom={r,cfg};
+ const mon=r.samples.map(({ev,F})=>({ev,F}));let h='';
+ for(const s of[...DET,'env']){h+=`<span>${SN[s]}</span><div class="strip">`+mon.map(({F})=>{if(s==='env'){const on=F.ea;return`<i style="background:${on?'#2c4a3c':'#0a120e'};${on?'':'outline:1px dashed #557'}"></i>`}const o=F.o[s];if(!o.on)return'<i style="background:#0a120e;outline:1px dashed #557"></i>';return`<i style="background:${F.flip===s?'#f0c35a':o.d?'#25c26e':'#24372e'}"></i>`}).join('')+'</div>'}
+ h+='<span>قرار النظام</span><div class="strip">'+r.samples.map(x=>`<i style="background:${x.p>=tau?'#ff6b4a':'#24372e'}"></i>`).join('')+'</div>';
+ h+='<span>الحقيقة الاصطناعية</span><div class="strip">'+r.samples.map(x=>`<i style="background:${x.ev.pos?'#ff6b4a':'#24372e'}"></i>`).join('')+'</div>';$('#s-mon').innerHTML=h;
+ $('#s-kpi').innerHTML=kpi('معدل الاكتشاف',pc(r.dr),'ok')+kpi('معدل الإنذار الكاذب',pc(r.far),'al')+kpi('دقة التصنيف',pc(r.acc))+kpi('توفر البيانات',pc(r.avail))+kpi('زمن المعالجة لكل حدث',f(r.us,1)+' ميكروث');
+ $('#s-tab').innerHTML='<thead><tr><th>المصدر</th><th class="n">التوفر</th><th class="n">رصد عند وجود هدف افتراضي</th><th class="n">إطلاق عند عدم وجود هدف</th></tr></thead><tbody>'+DET.filter(s=>cfg.use.includes(s)).map(s=>{const d=r.det[s];return`<tr><td>${SN[s]}</td><td class="n">${pc(d.on/d.n)}</td><td class="n">${pc(d.dp/d.np)}</td><td class="n">${pc(d.dn/d.nn)}</td></tr>`}).join('')+'</tbody>'}
+$('#s-assume').innerHTML='<thead><tr><th>المصدر</th><th>ما يقدمه في النموذج</th><th>أهم افتراض</th><th>النوع</th></tr></thead><tbody>'+[
+ ['رادار اصطناعي','رصد وسمات حركية','احتمال رصد الأجسام المنخفضة 55٪ فقط بسبب الأفق والتشويش الأرضي، والطيور والطقس تولد رصداً كاذباً 60٪','<span class="tag hyp">افتراض</span>'],
+ ['مستشعرات أرضية','رصد قريب بصري وصوتي','تغطي جزءاً من المساحة فقط (قابل للتعديل)، وأفضل للأجسام المنخفضة','<span class="tag hyp">افتراض</span>'],
+ ['فضائي LEO','رصد حراري أو بصري من المدار','التوفر من حساب التغطية الفعلي، والرصد يعتمد على امتلاء البكسل بالجسم','<span class="tag fact">هندسة مدارية</span> <span class="tag hyp">افتراض الرصد</span>'],
+ ['سلبي RF','التقاط الانبعاثات الراديوية','يرى فقط ما يبث؛ الطائرات المدنية تبث هويتها (مثل ADS-B) فيساعد في استبعادها','<span class="tag fact">حقيقة المبدأ</span> <span class="tag hyp">نسب البث</span>'],
+ ['مغناطيسي','شدة مجال ثنائي القطب','B = 100·m/r³ نانوتسلا، والضوضاء من شاشة القياس المغناطيسي','<span class="tag fact">قانون فيزيائي</span> <span class="tag hyp">عزوم الأجسام</span>'],
+ ['بيئي وطقسي','سياق لا رصد','يرفع قليلاً احتمال أن يكون الرصد تشويشاً من الطيور أو الطقس','<span class="tag hyp">افتراض</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
+$('#s-run').addEventListener('click',()=>busy(()=>runSources()));
+
+function runAI(){const id=v('ai-scn'),E=envE(),tau=v('s-tau'),sc=SCN.find(s=>s.id===id),cfg=sc?mkCfg(sc):customCfg();const r=evalCfg(cfg,{N:3000,R:1,tau,E,keep:14}),M=getModel(0,E,cfg.gcov);S.ai={r,M,cfg};
+ $('#ai-kpi').innerHTML=kpi('دقة التصنيف',pc(r.acc))+kpi('معدل الاكتشاف',pc(r.dr),'ok')+kpi('معدل الإنذار الكاذب',pc(r.far),'al')+kpi('درجة براير (أقل أفضل)',f(r.brier,3))+kpi('عدم اليقين المتوسط',f(r.ent,2)+' بت','un')+kpi('زمن المعالجة',f(r.us,1)+' ميكروث');
+ chart($('#ai-loss'),(W,H)=>{const L=M.loss,A=axes(W,H,1,L.length,0,Math.max(...L),{fy:y=>f(y,2)});return A.g+poly(L.map((y,i)=>[A.X(i+1),A.Y(y)]),'#25c26e')});
+ chart($('#ai-cal'),(W,H)=>{const A=axes(W,H,0,1,0,1,{fy:y=>pc(y,0),fx:x=>pc(x,0)});let g=A.g+poly([[A.X(0),A.Y(0)],[A.X(1),A.Y(1)]],'#557',1,'stroke-dasharray="4 4"');const pts=r.cal.filter(b=>b[2]>=20).map(b=>[A.X(b[0]/b[2]),A.Y(b[1]/b[2])]);g+=poly(pts,'#5cc8ff');pts.forEach(q=>g+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#5cc8ff"/>`);return g});
+ const tot=r.n;$('#ai-cats').innerHTML=CATS.map((c,i)=>bar(c[0],r.cats[i],tot,c[1],pc(r.cats[i]/tot))).join('');
+ $('#ai-cm').innerHTML=`<thead><tr><th></th><th class="n">قرار: إنذار</th><th class="n">قرار: لا إنذار</th></tr></thead><tbody><tr><td>هدف افتراضي حقيقي</td><td class="n good">${f(r.tp,0)}</td><td class="n bad">${f(r.fn,0)}</td></tr><tr><td>ليس هدفاً</td><td class="n bad">${f(r.fp,0)}</td><td class="n good">${f(r.tn,0)}</td></tr></tbody>`;
+ const imp=DET.map((s,k)=>[SN[s],Math.abs(M.w[3*k+1])+Math.abs(M.w[3*k+2])]).concat([[SN.env,Math.abs(M.w[16])]]);const mx=Math.max(...imp.map(x=>x[1]));
+ $('#ai-w').innerHTML=imp.map(([n,w])=>bar(n,w,mx,'#5cc8ff',f(w,2))).join('')+'<p class="cap">مجموع القيم المطلقة لأوزان الرصد والدرجة لكل مصدر في النموذج المدرَّب.</p>';
+ $('#ai-tab').innerHTML='<thead><tr><th>#</th><th>الحقيقة الاصطناعية</th><th>المصادر (✓ رصد، · لا رصد، — غير متاح)</th><th>الفئة</th><th class="n">احتمال الهدف</th><th class="n">الثقة</th></tr></thead><tbody>'+r.samples.map((x,i)=>{const src=DET.filter(s=>cfg.use.includes(s)).map(s=>`${SN[s]} ${x.F.o[s].on?(x.F.o[s].d?'✓':'·'):'—'}`).join('، ');const conf=Math.max(x.p,1-x.p);return`<tr><td>${i+1}</td><td>${CL[x.ev.ci][1]}</td><td>${src}</td><td style="color:${CATS[x.c][1]}">${CATS[x.c][0]}</td><td class="n">${pc(x.p)}</td><td class="n">${pc(conf,0)}${x.c<2?' <span class="tag hyp">حذر</span>':''}</td></tr>`}).join('')+'</tbody>'}
+$('#ai-run').addEventListener('click',()=>busy(()=>runAI()));
+
+/* ===== 4. الذاكرة ===== */
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0))),tp=A=>A[0].map((_,j)=>A.map(r=>r[j])),madd=(A,B,s=1)=>A.map((r,i)=>r.map((x,j)=>x+s*B[i][j]));
+const I4=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],HM=[[1,0,0,0],[0,1,0,0]],FM=[[1,0,1,0],[0,1,0,1],[0,0,1,0],[0,0,0,1]];
+const eig2=P=>{const a=P[0][0],b=P[0][1],d=P[1][1],m=(a+d)/2,q=Math.sqrt(((a-d)/2)**2+b*b);return[m+q,Math.max(1e-12,m-q),.5*Math.atan2(2*b,a-d)]};
+function memSim(p,r){const T=200,os=p.s,oe=p.s+p.l,q=.00115*(p.q**2)+1e-6,Q=[[q/3,0,q/2,0],[0,q/3,0,q/2],[q/2,0,q,0],[0,q/2,0,q]],R2=p.sig**2;
+ let x=0,y=0,sp=.25,h=r()*2*Math.PI,om=0;const K={X:null,P:null},rec=[];let last=-1,hold=null,ret=null;
+ for(let t=0;t<T;t++){if(r()<.05*p.man){om=gs(r)*.04*p.man}sp=Math.max(.05,Math.min(.6,sp+gs(r)*.01*p.man));h+=om;x+=sp*Math.cos(h);y+=sp*Math.sin(h);
+  const out=t>=os&&t<oe,z=out?null:[x+gs(r)*p.sig,y+gs(r)*p.sig];
+  if(K.X){K.X=mm(FM,K.X);K.P=madd(mm(mm(FM,K.P),tp(FM)),Q)}
+  let gate=null;if(z){if(!K.X){K.X=[[z[0]],[z[1]],[0],[0]];K.P=[[R2,0,0,0],[0,R2,0,0],[0,0,.1,0],[0,0,0,.1]]}else{const Sm=madd(mm(mm(HM,K.P),tp(HM)),[[R2,0],[0,R2]]),dt=Sm[0][0]*Sm[1][1]-Sm[0][1]*Sm[1][0],Si=[[Sm[1][1]/dt,-Sm[0][1]/dt],[-Sm[1][0]/dt,Sm[0][0]/dt]],Kg=mm(mm(K.P,tp(HM)),Si),iv=[[z[0]-K.X[0][0]],[z[1]-K.X[1][0]]];
+   gate=iv[0][0]*(Si[0][0]*iv[0][0]+Si[0][1]*iv[1][0])+iv[1][0]*(Si[1][0]*iv[0][0]+Si[1][1]*iv[1][0]);if(t===oe)ret={gate,err:Math.hypot(iv[0][0],iv[1][0])};K.X=madd(K.X,mm(Kg,iv));K.P=mm(madd(I4,mm(Kg,HM),-1),K.P)}last=t;hold=z}
+  const Pp=[[K.P[0][0],K.P[0][1]],[K.P[1][0],K.P[1][1]]],[l1,l2,ang]=eig2(Pp),r95=Math.sqrt(5.991*l1),ex=x-K.X[0][0],ey=y-K.X[1][0],dt2=Pp[0][0]*Pp[1][1]-Pp[0][1]**2,md=(Pp[1][1]*ex*ex-2*Pp[0][1]*ex*ey+Pp[0][0]*ey*ey)/dt2;
+  const gap=t-last,st=gap===0?0:gap<p.k?1:r95>p.ur?3:2;
+  rec.push({t,x,y,z,kx:K.X[0][0],ky:K.X[1][0],hx:hold[0],hy:hold[1],r95,l1,l2,ang,in95:md<=5.991,ek:Math.hypot(ex,ey),eh:Math.hypot(x-hold[0],y-hold[1]),em:z?Math.hypot(z[0]-x,z[1]-y):NaN,st,out})}
+ return{rec,os,oe,ret}}
+const mp=()=>({s:v('m-s'),l:v('m-l'),man:v('m-man'),q:v('m-q'),sig:v('m-sig'),k:v('m-k'),ur:v('m-ur')});
+function runMem(){const p=mp();const ex=memSim(p,rng(v('m-seed')*31+3));const A={ekE:0,ehE:0,ek:0,eh:0,n:0,cov:0,unk:0,lat:0,latN:0,gate:0,gN:0,em:0,ef:0,nn:0};
+ timed(()=>{for(let i=0;i<300;i++){const s=memSim(p,rng(5000+i));const ou=s.rec.filter(q=>q.out);if(!ou.length)continue;const e=ou[ou.length-1];A.ekE+=e.ek**2;A.ehE+=e.eh**2;A.nE=(A.nE||0)+1;
+  ou.forEach(q=>{A.ek+=q.ek**2;A.eh+=q.eh**2;A.n++;A.cov+=q.in95;A.unk+=q.st===3});const fd=ou.find(q=>q.st>=2);if(fd){A.lat+=fd.t-s.os;A.latN++}if(s.ret){A.gate+=s.ret.gate<=5.991;A.gN++}
+  s.rec.filter(q=>!q.out&&q.t>20).forEach(q=>{A.em+=q.em**2;A.ef+=q.ek**2;A.nn++})}});
+ S.mem={p,ex,rmseK:Math.sqrt(A.ek/A.n),rmseH:Math.sqrt(A.eh/A.n),endK:Math.sqrt(A.ekE/A.nE),endH:Math.sqrt(A.ehE/A.nE),cov:A.cov/A.n,unk:A.unk/A.n,lat:A.lat/A.latN,cons:A.gN?A.gate/A.gN:NaN,rawM:Math.sqrt(A.em/A.nn),filt:Math.sqrt(A.ef/A.nn)};renderMem()}
+function renderMem(){const M=S.mem,{rec,os,oe}=M.ex;
+ chart($('#m-fig'),(W,H)=>{const xs=rec.flatMap(q=>[q.x,q.kx]),ys=rec.flatMap(q=>[q.y,q.ky]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const pad=2,sc=Math.min((W-40)/(x1-x0+2*pad),(H-40)/(y1-y0+2*pad));const cx=(x0+x1)/2,cy=(y0+y1)/2,X=x=>W/2+(x-cx)*sc,Y=y=>H/2-(y-cy)*sc;
+  let g=`<rect width="${W}" height="${H}" fill="#0b1813"/>`;rec.filter(q=>q.out&&q.t%5===0).forEach(q=>{g+=`<ellipse cx="${X(q.kx)}" cy="${Y(q.ky)}" rx="${Math.sqrt(5.991*q.l1)*sc}" ry="${Math.sqrt(5.991*q.l2)*sc}" transform="rotate(${-q.ang/D} ${X(q.kx)} ${Y(q.ky)})" fill="#f0c35a" fill-opacity=".06" stroke="#f0c35a" stroke-opacity=".55"/>`});
+  g+=poly(rec.map(q=>[X(q.x),Y(q.y)]),'#e6f1eb',1.2,'stroke-dasharray="3 3" opacity=".8"');rec.filter(q=>q.z).forEach(q=>g+=`<circle cx="${X(q.z[0])}" cy="${Y(q.z[1])}" r="1.8" fill="#5cc8ff" opacity=".7"/>`);
+  g+=poly(rec.map(q=>[X(q.kx),Y(q.ky)]),'#25c26e',2);const hq=rec[Math.max(0,os-1)];g+=`<circle cx="${X(hq.hx)}" cy="${Y(hq.hy)}" r="6" fill="none" stroke="#ff6b4a" stroke-width="2"/>`;
+  const a=rec[os],b=rec[Math.min(oe,rec.length-1)];g+=`<text x="${X(a.kx)+8}" y="${Y(a.ky)-8}" fill="#f0c35a" font-size="12">بداية الانقطاع</text><text x="${X(b.kx)+8}" y="${Y(b.ky)+16}" fill="#25c26e" font-size="12">عودة البيانات</text>`;return g});
+ const col=['#25c26e','#5cc8ff','#f0c35a','#ff6b4a'];$('#m-strip').innerHTML=rec.map(q=>`<i style="background:${col[q.st]}"></i>`).join('');
+ chart($('#m-err'),(W,H)=>{const ym=Math.max(...rec.map(q=>Math.max(q.ek,Math.min(q.eh,q.r95*1.2))))*1.05,A=axes(W,H,0,rec.length-1,0,ym,{fy:y=>f(y,1)});let g=`<rect x="${A.X(os)}" y="${A.m.t}" width="${A.X(oe)-A.X(os)}" height="${A.ih}" fill="#f0c35a" opacity=".08"/>`+A.g;
+  g+=poly(rec.map(q=>[A.X(q.t),A.Y(Math.min(ym,q.r95))]),'#f0c35a',1.5,'stroke-dasharray="5 4"')+poly(rec.map(q=>[A.X(q.t),A.Y(Math.min(ym,q.eh))]),'#ff6b4a',1.5)+poly(rec.map(q=>[A.X(q.t),A.Y(q.ek)]),'#25c26e',2);return g});
+ $('#m-kpi').innerHTML=kpi('خطأ المرشح أثناء الانقطاع',f(M.rmseK,2)+' وحدة','ok')+kpi('خطأ آخر قيمة محفوظة',f(M.rmseH,2)+' وحدة','al')+kpi('تحسن الذاكرة على البديل الساذج',pc(1-M.rmseK/M.rmseH,0),M.rmseK<M.rmseH?'ok':'al')+kpi('الحقيقة داخل منطقة 95٪',pc(M.cov,0),Math.abs(M.cov-.95)<.05?'ok':'un')+kpi('زمن اكتشاف الانقطاع',f(M.lat,1)+' ث')+kpi('زمن الانقطاع المعلن «غير معروف»',pc(M.unk,0),'un');
+ $('#m-tab').innerHTML='<thead><tr><th>المؤشر</th><th class="n">القيمة</th><th>التفسير</th></tr></thead><tbody>'+[
+  ['جذر متوسط مربع الخطأ، مرشح كالمان، أثناء الانقطاع',f(M.rmseK,2),'تقدير بالحركة السابقة'],['الخطأ نفسه، آخر قيمة محفوظة',f(M.rmseH,2),'بديل بلا نموذج حركة'],['الخطأ عند نهاية الانقطاع: المرشح / المحفوظة',f(M.endK,2)+' / '+f(M.endH,2),'يكبر الخطأ مع طول الانقطاع في الحالتين'],
+  ['تغطية منطقة 95٪ للحقيقة',pc(M.cov,1),M.cov<.9?'أقل من 95٪: المرشح واثق أكثر مما ينبغي (افتراضه عن المناورة أقل من الواقع)':M.cov>.99?'أعلى بكثير من 95٪: المرشح متحفظ أكثر من اللازم':'قريبة من 95٪: عدم اليقين المعروض صادق'],
+  ['اتساق أول قياس بعد العودة مع التنبؤ',pc(M.cons,1),'نسبة العودة داخل بوابة 95٪ المتوقعة'],['قبل الانقطاع: خطأ القياس الخام / بعد الترشيح',f(M.rawM,2)+' / '+f(M.filt,2),'فائدة الترشيح في الوضع العادي'],['بدون ذاكرة','لا يوجد تقدير','النظام يتوقف عن الإخراج طوال الانقطاع']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>'}
+$('#m-run').addEventListener('click',()=>busy(()=>{runMem();}));
+
+/* ===== 5. المغناطيسي ===== */
+const SENS={fg:['Fluxgate',.01],op:['OPM',.0003],mems:['MEMS',30]},ENVS={rural:['ريفية',.3],sub:['ضواحٍ',3],urban:['حضرية',30]};
+const magP=()=>({sens:v('g-sens'),env:v('g-env'),storm:v('g-storm'),m:10**v('g-mm'),d:v('g-md'),vel:v('g-mv'),tc:v('g-tc')});
+function magSeries(p,r,obj){const fs=10,n=1200,sw=SENS[p.sens][1]*Math.sqrt(fs/2),ev=ENVS[p.env][1],rho=.98,sa=ev*Math.sqrt(1-rho*rho),stA=p.storm?5:.2,per=40+r()*60,ph=r()*6.3,dT=.5+r(),raw=new Float64Array(n);let a=gs(r)*ev;
+ for(let i=0;i<n;i++){const t=i/fs;a=rho*a+sa*gs(r);const sp=p.env==='urban'&&r()<.002?gs(r)*ev*4:0;let s=0;if(obj){const xx=p.vel*(t-60),rr=Math.hypot(p.d,xx),cs=p.d/rr;s=100*p.m/rr**3*(3*cs*cs-1)/2}raw[i]=s+a+sp+stA*Math.sin(2*Math.PI*t/per+ph)+p.tc*dT*t/120+sw*gs(r)}
+ const cs=new Float64Array(n+1);for(let i=0;i<n;i++)cs[i+1]=cs[i]+raw[i];const ma=(i,w)=>{const lo=Math.max(0,i-w),hi=Math.min(n,i+w+1);return(cs[hi]-cs[lo])/(hi-lo)};
+ const w=Math.max(1,Math.min(40,Math.round(p.d/p.vel*fs/2))),hp=Array.from(raw,(x,i)=>ma(i,w)-ma(i,100));let m=0,ss=0,k=0;for(let i=50;i<400;i++){m+=hp[i];k++}m/=k;for(let i=50;i<400;i++)ss+=(hp[i]-m)**2;const sig=Math.sqrt(ss/k);let st=0;for(let i=500;i<=700;i++)st=Math.max(st,Math.abs(hp[i]-m));return{raw,hp,sig,st,det:st>5*sig}}
+function runMag(){const p=magP(),r=rng(4242);const one=magSeries(p,r,true);let sg=0;const qn=[];for(let i=0;i<30;i++){const q=magSeries(p,r,false);sg+=q.sig**2;qn.push(q)}let fa=0;for(let i=0;i<300;i++)fa+=magSeries(p,r,false).det;const sigma=Math.sqrt(sg/30);
+ const dists=[2,5,10,20,50,100,200,500,1000],pd=dists.map(d=>{let k=0;for(let i=0;i<60;i++)k+=magSeries({...p,d},r,true).det;return k/60});
+ const envSig={};for(const e of Object.keys(ENVS)){let s=0;for(let i=0;i<8;i++)s+=magSeries({...p,env:e},r,false).sig**2;envSig[e]=Math.sqrt(s/8)}
+ const rmax=(m,s)=>Math.cbrt(100*m/(5*s));S.mag={p,one,sigma,pfa:fa/300,dists,pd,envSig,rmax,rSmall:rmax(.3,sigma),rCar:rmax(200,sigma),snr:100*p.m/p.d**3/sigma};renderMag()}
+function renderMag(){const M=S.mag,{one}=M;
+ chart($('#mg-ts'),(W,H)=>{const all=[...one.raw,...one.hp],ym=Math.max(...all.map(Math.abs))*1.05||1,A=axes(W,H,0,120,-ym,ym,{fy:y=>f(y,Math.abs(ym)<5?1:0)});const step=Math.max(1,Math.floor(1200/W));const pr=a=>{const o=[];for(let i=0;i<1200;i+=step)o.push([A.X(i/10),A.Y(a[i])]);return o};
+  return A.g+poly(pr(one.raw),'#7d8b84',1)+poly(pr(one.hp),'#25c26e',1.6)+poly([[A.X(0),A.Y(5*one.sig)],[A.X(120),A.Y(5*one.sig)]],'#ff6b4a',1,'stroke-dasharray="5 4"')+poly([[A.X(0),A.Y(-5*one.sig)],[A.X(120),A.Y(-5*one.sig)]],'#ff6b4a',1,'stroke-dasharray="5 4"')+`<text x="${A.m.l+6}" y="${A.m.t+12}" fill="#95b8a6" font-size="11">nT</text>`});
+ $('#mg-kpi').innerHTML=kpi('ضوضاء ما بعد الترشيح σ',f(M.sigma,M.sigma<1?3:2)+' نانوتسلا','un')+kpi('ذروة إشارة الجسم المختار',f(100*M.p.m/M.p.d**3,3)+' نانوتسلا')+kpi('نسبة الإشارة للضوضاء',f(M.snr,1),M.snr>5?'ok':'al')+kpi('رُصد في المثال؟',one.det?'نعم':'لا',one.det?'ok':'al')+kpi('إنذار كاذب بلا جسم',pc(M.pfa,1))+kpi('مدى رصد جسم عزمه 0.3',f(M.rSmall,1)+' م','al');
+ chart($('#mg-rng'),(W,H)=>{const A=axes(W,H,.01,1e4,.1,1e4,{logx:1,logy:1,fx:x=>x<1?f(x,2):f(x,0),fy:y=>y<1?f(y,1):f(y,0)});let g=A.g;const cols={rural:'#25c26e',sub:'#5cc8ff',urban:'#ff6b4a'};
+  for(const[e,s]of Object.entries(M.envSig)){const pts=[];for(let lg=-2;lg<=4.001;lg+=.1){const m=10**lg;pts.push([A.X(m),A.Y(Math.max(.1,Math.min(1e4,M.rmax(m,s))))])}g+=poly(pts,cols[e],2);const L=pts[pts.length-1];g+=`<text x="${L[0]-4}" y="${L[1]-6}" text-anchor="end" fill="${cols[e]}" font-size="12">${ENVS[e][0]}</text>`}
+  return g+`<text x="${A.m.l+6}" y="${A.m.t+12}" fill="#95b8a6" font-size="11">م</text><text x="${W-14}" y="${H-30}" text-anchor="end" fill="#95b8a6" font-size="11">A·m²</text>`});
+ $('#mg-pd').innerHTML=M.dists.map((d,i)=>bar(f(d,0)+' م',M.pd[i],1,M.pd[i]>.5?'#25c26e':'#ff6b4a',pc(M.pd[i],0))).join('');
+ $('#mg-facts').innerHTML='<thead><tr><th>السؤال</th><th>الجواب</th><th>النوع</th></tr></thead><tbody>'+[
+  ['ما الذي يقيسه الجهاز؟','شدة المجال المغناطيسي واتجاهه في نقطة واحدة، أي مجموع المجال الأرضي (نحو 25 إلى 65 ألف نانوتسلا) وكل ما حوله من حديد وتيارات كهربائية.','<span class="tag fact">حقيقة</span>'],
+  ['ما حجم الضوضاء؟',`في الإعداد الحالي: ${f(M.sigma,3)} نانوتسلا بعد الترشيح. ضوضاء البيئة (مركبات، خطوط كهرباء، تغيرات المجال الأرضي) تتجاوز ضوضاء الجهاز الدقيق بفارق كبير، فشراء جهاز أدق لا يحل المشكلة خارج المختبر.`,'<span class="tag fact">قياس المحاكاة</span>'],
+  ['كيف تؤثر البيئة؟',`ريفية ${f(M.envSig.rural,2)}، ضواحٍ ${f(M.envSig.sub,2)}، حضرية ${f(M.envSig.urban,2)} نانوتسلا. العواصف المغناطيسية الأرضية تضيف تذبذبات بعدة نانوتسلا، والحرارة تسبب انجرافاً بطيئاً.`,'<span class="tag hyp">مستويات بيئية مفترضة</span>'],
+  ['هل توجد بصمة مميزة؟','شكل مرور ثنائي القطب معروف رياضياً، لكنه يشبه بصمة أي جسم حديدي آخر، ويُرى فقط عن قرب. لا يحمل وحده معلومات عن نوع الجسم.','<span class="tag fact">فيزياء</span> <span class="tag hyp">التمييز</span>'],
+  ['ما المدى؟',`المجال يضعف مع مكعب المسافة: مضاعفة المسافة تقسم الإشارة على 8. جسم عزمه 0.3 أمبير·م² يُرصد حتى نحو ${f(M.rSmall,1)} م، وجسم عزمه 200 (رتبة سيارة) حتى نحو ${f(M.rCar,0)} م.`,'<span class="tag fact">قانون 1/r³</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+$('#mg-run').addEventListener('click',()=>busy(()=>{runMag();invalidate()}));
+
+/* ===== 6. المقارنة ===== */
+async function runCompare(){const E=envE(),tau=v('s-tau'),N=Math.max(200,Math.min(8000,v('c-n'))),R=Math.max(1,Math.min(10,v('c-r'))),res={};
+ for(const sc of SCN){$('#busy').textContent='جارٍ تشغيل: '+sc.n;await tick();res[sc.id]=timed(()=>evalCfg(mkCfg(sc),{N,R,tau,E}))}
+ const g=(a,b,n,q)=>({n,q,...pairJ(res[a],res[b])});
+ S.cmp={res,N,R,tau,gains:[g('s1','s2','إضافة مصدر ثانٍ (أرضي) إلى الرادار','دمج'),g('s1','s3','دمج عدة مصادر مقابل مصدر واحد','دمج'),g('a1','s3','إضافة الاستشعار الفضائي LEO','LEO'),g('a2','s3','إضافة الاستشعار السلبي','سلبي'),g('s3','s8','إضافة المقياس المغناطيسي التجريبي','مغناطيسي'),g('s3','s4','أثر انقطاع الرادار','انقطاع'),g('s3','s5','أثر انقطاع الرادار والأرضي','انقطاع'),g('s3','s6','أثر ارتفاع الضوضاء ×3','ضوضاء'),g('s3','s7','أثر التقارير المتعارضة','تعارض')]};renderCompare()}
+function renderCompare(){const C=S.cmp,res=C.res;
+ $('#c-tab').innerHTML='<thead><tr><th>السيناريو</th><th class="n">معدل الاكتشاف</th><th class="n">الإنذار الكاذب</th><th class="n">دقة التصنيف</th><th class="n">براير</th><th class="n">عدم اليقين (بت)</th><th class="n">توفر البيانات</th><th class="n">ميكروث/حدث</th></tr></thead><tbody>'+SCN.map(sc=>{const r=res[sc.id];return`<tr><td>${sc.n}${sc.abl?' <span class="tag hyp">مقارنة</span>':''}</td><td class="n">${pc(r.dr)} <small>(${pc(r.drCI[0],0)}–${pc(r.drCI[1],0)})</small></td><td class="n">${pc(r.far)} <small>(${pc(r.farCI[0],0)}–${pc(r.farCI[1],0)})</small></td><td class="n">${pc(r.acc)}</td><td class="n">${f(r.brier,3)}</td><td class="n">${f(r.ent,2)}</td><td class="n">${pc(r.avail,0)}</td><td class="n">${f(r.us,1)}</td></tr>`}).join('')+`</tbody><caption class="cap" style="caption-side:bottom;text-align:start">عدد الأحداث لكل سيناريو ${f(C.N*C.R,0)} (${f(C.R,0)} × ${f(C.N,0)})، عتبة الإنذار ${f(C.tau,2)}. توفر البيانات أقل من 100٪ لأن المستشعرات الأرضية والفضائية لا تغطي كل مكان وزمان.</caption>`;
+ $('#c-bars').innerHTML=SCN.map(sc=>{const r=res[sc.id];return`<div style="margin:8px 0 2px;font-size:14px">${sc.n}</div>`+bar('الاكتشاف',r.dr,1,'#25c26e',pc(r.dr))+bar('الإنذار الكاذب',r.far,1,'#ff6b4a',pc(r.far))}).join('');
+ $('#c-gain').innerHTML='<thead><tr><th>المقارنة</th><th class="n">فرق الاكتشاف</th><th class="n">فرق الإنذار الكاذب</th><th class="n">فرق صافي الفائدة (فترة 95٪)</th><th>الحكم</th></tr></thead><tbody>'+C.gains.map(g=>{const[vd,cl]=verdict(g);return`<tr><td>${g.n}</td><td class="n">${pp(g.dDR)}</td><td class="n">${pp(g.dFA)}</td><td class="n">${pp(g.dJ)} (${pp(g.lo)} إلى ${pp(g.hi)})</td><td class="${cl}">${vd}</td></tr>`}).join('')+'</tbody>';
+ renderReport()}
+$('#c-run').addEventListener('click',()=>busy(runCompare));
+
+/* ===== 7. التقرير ===== */
+const COST=[['cost-res','باحثون ومهندسون (3 × 12 شهراً × 25,000)',900000],['cost-cmp','حوسبة سحابية للمحاكاة والتدريب',60000],['cost-mag','أجهزة Fluxgate تجريبية (4 × 25,000)',100000],['cost-sdr','مستقبلات راديو برمجية للاستشعار السلبي (6 × 3,000)',18000],['cost-sat','صور أقمار تجارية عالية الدقة (اختياري)',150000],['cost-pub','بيانات أقمار عامة (Sentinel وLandsat)',0],['cost-fld','تجارب ميدانية مدنية وتصاريح',120000]];
+$('#r-cost').innerHTML='<tbody>'+COST.map(([id,n,val])=>`<tr><td>${n}</td><td class="n" style="width:11em"><input type="number" id="${id}" min="0" step="1000" value="${val}" aria-label="${n}"></td></tr>`).join('')+'<tr><td>احتياطي 15٪</td><td class="n" id="cost-cont"></td></tr><tr><td><b>الإجمالي التقديري</b></td><td class="n"><b id="cost-tot"></b></td></tr></tbody>';
+try{const s=JSON.parse(localStorage.getItem('falcon-eye-cost')||'{}');for(const[k,val]of Object.entries(s)){const e=document.getElementById(k);if(e)e.value=val}}catch(e){}
+function costs(){const items=COST.map(([id,n])=>[n,Math.max(0,+document.getElementById(id).value||0)]),sub=items.reduce((a,b)=>a+b[1],0);$('#cost-cont').textContent=f(sub*.15,0);$('#cost-tot').textContent=f(sub*1.15,0)+' ر.س';return{items,sub,tot:sub*1.15}}
+$('#r-cost').addEventListener('input',()=>{try{const o={};COST.forEach(([id])=>o[id]=document.getElementById(id).value);localStorage.setItem('falcon-eye-cost',JSON.stringify(o))}catch(e){}costs();renderReport()});
+function renderReport(){const C=S.cmp,O=S.orbit,O1=S.orbit1,M=S.mem,G2=S.mag;if(!C||!O||!M||!G2){$('#rep').innerHTML='<p>لم تكتمل الاختبارات بعد. اضغط «تشغيل كل الاختبارات».</p>';return}
+ const r=C.res,gn=q=>C.gains.find(g=>g.q===q),cst=costs(),fus=C.gains[1],sp=gn('LEO'),pas=gn('سلبي'),mag=gn('مغناطيسي'),memGain=1-M.rmseK/M.rmseH;
+ const V=g=>{const[t,c]=verdict(g);return`<span class="${c}">${t}</span>`},useful=[],notUseful=[];
+ [[fus,'دمج عدة مصادر'],[sp,'الاستشعار الفضائي LEO'],[pas,'الاستشعار السلبي'],[mag,'المقياس المغناطيسي']].forEach(([g,n])=>(verdict(g)[0]==='تحسن مثبت'?useful:notUseful).push(`${n} (فرق صافي الفائدة ${pp(g.dJ)} نقطة، والفترة من ${pp(g.lo)} إلى ${pp(g.hi)})`));
+ if(memGain>.1&&M.cov>.85)useful.push(`الذاكرة الذكية (خطأ أقل بنسبة ${pc(memGain,0)} من آخر قيمة محفوظة، والحقيقة داخل منطقة 95٪ في ${pc(M.cov,0)} من الوقت)`);else notUseful.push(`الذاكرة الذكية بالإعدادات الحالية (تحسن ${pc(memGain,0)}، تغطية 95٪: ${pc(M.cov,0)})`);
+ const go=verdict(fus)[0]==='تحسن مثبت'&&memGain>.1;const d=new Date(),today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const tb=(h,rows)=>`<table><thead><tr>${h.map((x,i)=>`<th${i?' class="n"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(rw=>`<tr>${rw.map((x,i)=>`<td${i?' class="n"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('#rep').innerHTML=`<h2>التقييم العلمي الأولي لمشروع عين الصقر السعودي</h2>
+ <p class="note">تاريخ التشغيل ${today}. محاكاة غير تشغيلية بالكامل: كل البيانات اصطناعية، وعدد الأحداث في كل سيناريو ${f(C.N*C.R,0)}، وأُجريت 300 تجربة للذاكرة و840 تجربة مغناطيسية. الأرقام تعتمد على افتراضات معلنة في المحاكاة، ولا تمثل أداء أي نظام حقيقي.</p>
+ <h3>الخلاصة</h3><p><b>${go?'توجد فكرة تستحق الانتقال إلى بحث وتطوير محدود: دمج المصادر مع الذاكرة الإحصائية. أما محورا المقياس المغناطيسي والأقمار منخفضة المدار فيحتاجان إعادة تصميم قبل أي استثمار.':'لم تثبت المحاكاة بالإعدادات الحالية فائدة كافية للانتقال إلى التطوير؛ المشروع يحتاج إعادة تصميم.'}</b> دمج المصادر رفع معدل الاكتشاف من ${pc(r.s1.dr)} (رادار وحده) إلى ${pc(r.s3.dr)}، وغيّر الإنذار الكاذب من ${pc(r.s1.far)} إلى ${pc(r.s3.far)}.</p>
+ <h3>نتائج السيناريوهات</h3>${tb(['السيناريو','الاكتشاف','الإنذار الكاذب','الدقة','عدم اليقين','التوفر'],SCN.map(sc=>[sc.n,pc(r[sc.id].dr),pc(r[sc.id].far),pc(r[sc.id].acc),f(r[sc.id].ent,2),pc(r[sc.id].avail,0)]))}
+ <div class="bars" style="margin-top:10px">${SCN.filter(s=>!s.abl).map(sc=>bar(sc.n,r[sc.id].dr,1,'#1a9c56','اكتشاف '+pc(r[sc.id].dr,0))+bar('',r[sc.id].far,1,'#d9533a','كاذب '+pc(r[sc.id].far,0))).join('')}</div>
+ <h3>1. ما الأفكار التي أثبتت المحاكاة فائدتها؟</h3><ul>${useful.map(x=>`<li>${x}</li>`).join('')||'<li>لا شيء بالإعدادات الحالية.</li>'}</ul>
+ <h3>2. ما الأفكار التي لم تقدم تحسناً؟</h3><ul>${notUseful.map(x=>`<li>${x}</li>`).join('')||'<li>كل الأفكار المختبرة قدمت تحسناً مثبتاً.</li>'}</ul>
+ <h3>3. هل تقدم الأقمار منخفضة المدار قيمة إضافية؟</h3><p>الكوكبة المختبرة (${f(O.n,0)} قمراً على ${f(O.p.h,0)} كم) تغطي المملكة ${pc(O.covMean)} من الوقت في المتوسط، وأطول فجوة عند أسوأ نقطة ${f(O.maxGap,0)} دقيقة، مقابل ${pc(O1.covMean)} لقمر واحد. بدقة بكسل ${f(O.gsd,1)} م يملأ جسم طوله 2 م نحو ${pc(O.fill2,1)} من بكسل. أثر إضافتها إلى الدمج: ${V(sp)} (فرق صافي الفائدة ${pp(sp.dJ)} نقطة). <span class="tag fact">حقيقة</span> بيانات الأقمار العامة تعود كل بضعة أيام وتتأخر ساعات، فقيمتها في التحليل اللاحق ورسم الخرائط والطقس، لا في الإنذار اللحظي للأجسام الصغيرة.</p>
+ <h3>4. هل الاستشعار المغناطيسي مفيد أم محدود؟</h3><p><b>محدود جداً.</b> ضوضاء ما بعد الترشيح ${f(G2.sigma,3)} نانوتسلا في الإعداد المختار (${ENVS[G2.p.env][0]}). جسم عزمه 0.3 أمبير·م² يُرصد حتى نحو ${f(G2.rSmall,1)} م فقط، لأن المجال يضعف مع مكعب المسافة. احتمال الرصد على 100 م: ${pc(G2.pd[G2.dists.indexOf(100)],0)}، وعلى 10 م: ${pc(G2.pd[G2.dists.indexOf(10)],0)}. أثر إضافته إلى الدمج: ${V(mag)} (فرق صافي الفائدة ${pp(mag.dJ)} نقطة). يصلح فقط حساساً قريباً جداً عند نقاط محددة، لا مصدراً للمراقبة الجوية.</p>
+ <h3>5. هل الذاكرة الذكية تحسن التعامل مع البيانات المفقودة؟</h3><p>نعم، بحدود واضحة. أثناء انقطاع مدته ${f(M.p.l,0)} ثانية كان خطأ المرشح ${f(M.rmseK,2)} مقابل ${f(M.rmseH,2)} لآخر قيمة محفوظة (تحسن ${pc(memGain,0)}). الحقيقة كانت داخل منطقة 95٪ المعلنة في ${pc(M.cov,1)} من الوقت، واكتُشف الانقطاع بعد ${f(M.lat,1)} ثانية، وأعلن النظام «غير معروف» في ${pc(M.unk,0)} من زمن الانقطاع. الذاكرة لا تعرف ما لم تره: إذا افترض المرشح مناورة أقل من الواقع تنخفض التغطية تحت 95٪ ويصبح واثقاً أكثر مما ينبغي، وهذا ظاهر في شاشة الذاكرة عند تغيير الإعدادات.</p>
+ <h3>6. ما أكبر مشكلة علمية في المشروع؟</h3><p>كل الاحتمالات في هذه المحاكاة افتراضات، ولا توجد بيانات حقيقية موثقة لمعايرتها. النتيجة الأكثر ثباتاً هي البنية: الرادار وحده يرى الأجسام المنخفضة بصعوبة (رصدها مفترض عند 55٪)، وعند انقطاعه مع الشبكة الأرضية يهبط الاكتشاف إلى ${pc(r.s5.dr)}. أي ادعاء بأداء أفضل يحتاج قياسات ميدانية مدنية قبل أي شيء آخر.</p>
+ <h3>7. ما تكلفة النموذج البحثي الأولي؟</h3>${tb(['البند','ريال'],cst.items.map(([n,x])=>[n,f(x,0)]).concat([['احتياطي 15٪',f(cst.sub*.15,0)],['<b>الإجمالي التقديري</b>','<b>'+f(cst.tot,0)+'</b>']]))}<p class="note">تقدير تخطيطي من افتراضات قابلة للتعديل، وليس عرض سعر. تكلفة تشغيل هذه المحاكاة نفسها: ${f(S.compute/1000,1)} ثانية حوسبة في المتصفح، أي أقل من هللة واحدة بسعر حوسبة سحابية مفترض 0.20 ر.س لكل ساعة معالج.</p>
+ <h3>8. ما الأبحاث والتجارب اللازمة قبل أي تطبيق حقيقي؟</h3><ol><li>جمع بيانات مدنية حقيقية ومفتوحة (حركة الطيران المدني ADS-B، رادارات الطقس، هجرة الطيور) لمعايرة احتمالات المصادر بدل الافتراضات.</li><li>تجارب ميدانية بطائرات مسيّرة مدنية مرخصة وأهداف تعاونية معروفة المسار لقياس احتمال الرصد والإنذار الكاذب لكل مستشعر.</li><li>نمذجة فيزيائية دقيقة للأفق والتشويش الأرضي والارتفاعات المنخفضة بدل الاحتمالات الثابتة.</li><li>اختبار الذاكرة الإحصائية على مسارات حقيقية مسجلة، ومعايرة افتراض المناورة لتبقى تغطية 95٪ صادقة.</li><li>دراسة نظرية وتجريبية للرادار السلبي الذي يستخدم بث الإذاعة والتلفزيون، بالتعاون مع جهات أكاديمية مرخصة.</li><li>مراجعة أخلاقية وقانونية وتنظيمية، والتنسيق مع الجهات الوطنية المختصة قبل أي انتقال من البحث إلى التطبيق.</li></ol>
+ <h3>الحقائق مقابل الفرضيات</h3>${tb(['البند','النوع'],[['المجال المغناطيسي يضعف مع مكعب المسافة','حقيقة فيزيائية'],['هندسة المدارات والتغطية','حساب هندسي'],['الطائرات المدنية تبث هويتها','حقيقة'],['احتمالات رصد كل مصدر لكل فئة','فرضية'],['عزوم الأجسام المغناطيسية ونسب بثها','فرضية'],['مستويات الضوضاء البيئية المغناطيسية','فرضية من رتب معروفة']])}`}
+$('#r-pdf').addEventListener('click',()=>{try{window.print();$('#r-msg').textContent=''}catch(e){$('#r-msg').textContent='الطباعة غير متاحة هنا. افتح الملف في متصفحك.'}});
+$('#r-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#rep').innerText);$('#r-msg').textContent='نُسخ التقرير.'}catch(e){$('#r-msg').textContent='تعذر النسخ في هذا العارض.'}});
+
+/* ===== تشغيل عام ===== */
+function invalidate(){for(const k in MODELS)delete MODELS[k]}
+let running=false;
+async function busy(fn){if(running)return;running=true;$$('button.go').forEach(b=>b.disabled=true);$('#busy').textContent='جارٍ الحساب…';await tick();try{await fn()}catch(e){$('#busy').textContent='خطأ: '+e.message;console.error(e)}finally{running=false;$$('button.go').forEach(b=>b.disabled=false);if(!/^خطأ/.test($('#busy').textContent))$('#busy').textContent=S.cmp?'آخر تشغيل شامل مكتمل':''}}
+async function runAll(){runOrbit();await tick();$('#busy').textContent='جارٍ قياس المغناطيسية…';await tick();runMag();await tick();$('#busy').textContent='جارٍ تجارب الذاكرة…';await tick();runMem();invalidate();await runCompare();runSources();runAI();renderReport()}
+$('#run-all').addEventListener('click',()=>busy(runAll));
+['s-gcov','s-msp'].forEach(id=>document.getElementById(id).addEventListener('change',invalidate));
+function route(){const ids=$$('section.scr').map(s=>s.id),h=location.hash.slice(1),id=ids.includes(h)?h:'globe';$$('section.scr').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));drawGlobe()}
+addEventListener('hashchange',route);outs();route();costs();
+setTimeout(()=>busy(runAll),30);
+}
+</script>
+</body>
+</html>
