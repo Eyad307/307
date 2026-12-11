@@ -132,7 +132,7 @@ footer{color:var(--mu);font-size:13px}
     <button class="ghost" id="g-play">تشغيل الحركة</button>
     <label class="f" style="flex:1;margin:0">زمن المحاكاة <output id="o-t"></output><input type="range" id="g-t" min="0" max="1439" step="1" value="0"></label>
    </div>
-   <div class="legend"><span style="--c:#5cc8ff">قمر وبصمة رصده</span><span style="--c:#25c26e">نقطة مغطاة الآن</span><span style="--c:#3a4b43">نقطة خارج التغطية</span></div>
+   <div class="legend"><span style="--c:#5cc8ff">قمر وبصمة رصده</span><span style="--c:#25c26e">نقطة مغطاة الآن</span><span style="--c:#3a4b43">نقطة خارج التغطية</span><span style="--c:#ffcf5c">قمر صيني</span><span style="--c:#b39dff">قمر روسي</span></div>
   </div>
  </div>
  <div class="kpis" id="g-kpi"></div>
@@ -141,6 +141,10 @@ footer{color:var(--mu);font-size:13px}
  <p class="cap">المحور الأفقي بالساعات. المناطق المرجانية: لحظات لا يغطي فيها أي قمر أي نقطة من المملكة.</p>
  <h3>قمر واحد مقابل الكوكبة الحالية</h3>
  <div class="scroll"><table id="g-cmp"></table></div>
+ <h3>أقمار روسية وصينية معروفة</h3>
+ <label class="chk"><input type="checkbox" id="g-kn" checked> إظهارها على الكرة</label>
+ <div class="scroll"><table id="g-ktab" class="stack"></table></div>
+ <p class="note"><span class="tag fact">مصادر عامة</span> الارتفاع والميل المداري لكل قمر قيم اسمية تقريبية منشورة. <span class="tag hyp">توضيحي</span> موضع القمر على مداره واتجاه مستواه مفترضان للعرض، لأن المحاكاة لا تستخدم عناصر مدارية لحظية (TLE) ولا تحسب أثر تفلطح الأرض، فالمكان المعروض ليس مكانه الحقيقي الآن. التغطية محسوبة بزاوية الرصد المختارة أعلاه، لا بمواصفات مستشعر القمر الفعلي.</p>
  <div class="note" id="g-note"></div>
 </div></section>
 
@@ -326,14 +330,17 @@ const GRID=[];for(let la=16.5;la<=32;la+=1.25)for(let lo=34.5;lo<=56;lo+=1.25)if
 const GV=GRID.map(([lo,la])=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]);
 function constel(p){const sats=[],N=p.pl*p.per;for(let i=0;i<p.pl;i++)for(let j=0;j<p.per;j++)sats.push({raan:2*Math.PI*i/p.pl,u0:2*Math.PI*j/p.per+2*Math.PI*i/N});
  const a=RE+p.h,n=Math.sqrt(MU/a**3),e=p.eps*D,lam=Math.acos(RE*Math.cos(e)/a)-e;return{sats,a,n,lam,inc:p.inc*D,period:2*Math.PI/n}}
+const KNOWN=[{n:'Tiangong',ar:'محطة الفضاء تيانغونغ',c:'cn',h:390,inc:41.5,use:'محطة فضاء مأهولة'},{n:'Fengyun-3D',ar:'فنغيون-3D',c:'cn',h:836,inc:98.75,use:'أرصاد جوية'},{n:'Gaofen-1',ar:'غاوفن-1',c:'cn',h:645,inc:98.05,use:'تصوير الأرض'},{n:'Meteor-M2',ar:'ميتيور-M رقم 2',c:'ru',h:825,inc:98.8,use:'أرصاد جوية'},{n:'Kanopus-V',ar:'كانوبوس-V',c:'ru',h:510,inc:97.4,use:'تصوير الأرض'},{n:'Resurs-P',ar:'ريسورس-P',c:'ru',h:475,inc:97.3,use:'تصوير الأرض عالي الدقة'}];
+const KC={cn:['الصين','#ffcf5c'],ru:['روسيا','#b39dff']};
+function knownC(k,i,eps){const a=RE+k.h,n=Math.sqrt(MU/a**3),e=eps*D;return{sats:[{raan:i*1.05,u0:i*2.3}],a,n,lam:Math.acos(RE*Math.cos(e)/a)-e,inc:k.inc*D,period:2*Math.PI/n}}
 function subpt(s,C,t){const u=s.u0+C.n*t,lat=Math.asin(Math.sin(C.inc)*Math.sin(u)),lon=Math.atan2(Math.cos(C.inc)*Math.sin(u),Math.cos(u))+s.raan-WE*t;return[lon,lat]}
 function covered(C,t){const cl=Math.cos(C.lam),sv=C.sats.map(s=>{const[lo,la]=subpt(s,C,t);return[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]});return GV.map(g=>sv.some(s=>s[0]*g[0]+s[1]*g[1]+s[2]*g[2]>cl))}
-function coverage(p){const C=constel(p),steps=1440,dt=60,frac=new Float32Array(steps),run=new Int32Array(GRID.length),maxG=new Int32Array(GRID.length),on=new Int32Array(GRID.length),gaps=[];let zero=0;
- for(let k=0;k<steps;k++){const cv=covered(C,k*dt);let c=0;cv.forEach((x,i)=>{if(x){c++;on[i]++;if(run[i]>0){gaps.push(run[i]);run[i]=0}}else{run[i]++;if(run[i]>maxG[i])maxG[i]=run[i]}});frac[k]=c/GRID.length;if(!c)zero++}
+const coverage=p=>coverageC(constel(p),p);function coverageC(C,p){const steps=1440,dt=60,frac=new Float32Array(steps),run=new Int32Array(GRID.length),maxG=new Int32Array(GRID.length),on=new Int32Array(GRID.length),gaps=[];let zero=0,passes=0,zr=0,maxZ=0;
+ for(let k=0;k<steps;k++){const cv=covered(C,k*dt);let c=0;cv.forEach((x,i)=>{if(x){c++;on[i]++;if(run[i]>0){gaps.push(run[i]);run[i]=0}}else{run[i]++;if(run[i]>maxG[i])maxG[i]=run[i]}});if(c&&k&&frac[k-1]===0)passes++;frac[k]=c/GRID.length;if(!c){zero++;zr++;if(zr>maxZ)maxZ=zr}else zr=0}
  const covMean=on.reduce((a,b)=>a+b,0)/(GRID.length*steps),gsd=p.h*1000*p.ifov*1e-6,daylit=p.sen==='op'?.5:1,cloud=.85;
- return{p,C,frac,covMean,zero:zero/steps,maxGap:Math.max(...maxG),meanGap:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:steps,gsd,fill2:Math.min(1,(2/gsd)**2),avail:covMean*daylit*cloud,n:C.sats.length,fp:C.lam*RE}}
+ return{p,C,frac,covMean,zero:zero/steps,maxGap:Math.max(...maxG),meanGap:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:steps,gsd,fill2:Math.min(1,(2/gsd)**2),avail:covMean*daylit*cloud,n:C.sats.length,fp:C.lam*RE,passes,maxZ}}
 const gp=()=>({h:v('g-h'),inc:v('g-inc'),pl:v('g-pl'),per:v('g-per'),eps:v('g-eps'),sen:v('g-sen'),ifov:v('g-ifov')});
-function runOrbit(){const p=gp();S.orbit=timed(()=>coverage(p));S.orbit1=timed(()=>coverage({...p,pl:1,per:1}));renderOrbit()}
+function runOrbit(){const p=gp();S.orbit=timed(()=>coverage(p));S.orbit1=timed(()=>coverage({...p,pl:1,per:1}));S.known=timed(()=>KNOWN.map((k,i)=>{const C=knownC(k,i,p.eps);return{k,C,r:coverageC(C,{...p,h:k.h})}}));renderOrbit()}
 function renderOrbit(){const O=S.orbit,O1=S.orbit1;
  $('#g-kpi').innerHTML=kpi('متوسط تغطية المملكة',pc(O.covMean),O.covMean>.9?'ok':O.covMean<.5?'al':'un')+kpi('زمن بلا أي تغطية',pc(O.zero),O.zero>0?'al':'ok')+kpi('أطول فجوة عند أسوأ نقطة',f(O.maxGap,0)+' د','un')+kpi('متوسط مدة الفجوة',f(O.meanGap,0)+' د')+kpi('دقة البكسل الأرضية',f(O.gsd,1)+' م')+kpi('امتلاء البكسل بجسم 2 م',pc(O.fill2,1),O.fill2<.25?'al':'')+kpi('زمن الدورة',f(O.C.period/60,0)+' د')+kpi('نصف قطر بصمة الرصد',f(O.fp,0)+' كم');
  chart($('#g-line'),(W,H)=>{const A=axes(W,H,0,24,0,1,{fy:y=>pc(y,0),fx:x=>f(x,0)});let z='';for(let k=0;k<1440;k++)if(O.frac[k]===0)z+=`<rect x="${A.X(k/60)}" y="${A.m.t}" width="${Math.max(1,A.iw/1440)}" height="${A.ih}" fill="#ff6b4a" opacity=".35"/>`;
@@ -341,6 +348,7 @@ function renderOrbit(){const O=S.orbit,O1=S.orbit1;
  const rows=[['عدد الأقمار',O1.n,O.n,0],['متوسط التغطية',O1.covMean,O.covMean,'p'],['زمن بلا أي تغطية',O1.zero,O.zero,'p'],['أطول فجوة (دقيقة)',O1.maxGap,O.maxGap,0],['متوسط الفجوة (دقيقة)',O1.meanGap,O.meanGap,0],['توفر فعلي بعد الليل والغيوم',O1.avail,O.avail,'p']];
  $('#g-cmp').innerHTML='<thead><tr><th>المؤشر</th><th class="n">قمر واحد</th><th class="n">الكوكبة</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[3]==='p'?pc(r[1]):f(r[1],0)}</td><td class="n">${r[3]==='p'?pc(r[2]):f(r[2],0)}</td></tr>`).join('')+'</tbody>';
  $('#g-note').innerHTML=`<span class="tag fact">حقيقة</span> القمر في المدار المنخفض يمر فوق نقطة ما دقائق قليلة في كل دورة، فالتغطية المستمرة تحتاج عشرات الأقمار. <span class="tag fact">حقيقة</span> بيانات الأقمار العامة (مثل Sentinel-2) تعود للنقطة نفسها كل بضعة أيام وتصل بعد ساعات، فهي للتحليل لا للإنذار اللحظي. <span class="tag hyp">فرضية مختبرة</span> رصد جسم صغير من المدار: بدقة ${f(O.gsd,1)} م يملأ جسم بطول 2 م نحو ${pc(O.fill2,1)} من بكسل واحد، فإشارته ضعيفة جداً أمام الخلفية.`;
+ $('#g-ktab').innerHTML='<thead><tr><th>القمر</th><th>الدولة</th><th>المهمة</th><th class="n">الارتفاع (كم)</th><th class="n">الميل (°)</th><th class="n">الدورة (د)</th><th class="n">متوسط تغطية المملكة</th><th class="n">مرات المرور يومياً</th><th class="n">أطول غياب عن المملكة (د)</th></tr></thead><tbody>'+S.known.map(({k,C,r})=>`<tr><td><b style="color:${KC[k.c][1]}"><bdi>${k.ar}</bdi></b><br><small dir="ltr">${k.n}</small></td><td>${KC[k.c][0]}</td><td>${k.use}</td><td class="n">${f(k.h,0)}</td><td class="n">${f(k.inc,2)}</td><td class="n">${f(C.period/60,0)}</td><td class="n">${pc(r.covMean)}</td><td class="n">${f(r.passes,0)}</td><td class="n">${f(r.maxZ,0)}</td></tr>`).join('')+'</tbody>';
  G.t=0;$('#g-t').value=0;drawGlobe()}
 
 /* رسم الكرة */
@@ -364,10 +372,12 @@ function drawGlobe(){const cv=$('#globe-cv'),W=cv.clientWidth,H=cv.clientHeight;
   const fpp=Array.from({length:41},(_,i)=>{const b=i/40*2*Math.PI,l2=Math.asin(Math.sin(la)*Math.cos(C.lam)+Math.cos(la)*Math.sin(C.lam)*Math.cos(b)),o2=lo+Math.atan2(Math.sin(b)*Math.sin(C.lam)*Math.cos(la),Math.cos(C.lam)-Math.sin(la)*Math.sin(l2));return pr(o2,l2)});
   if(fpp.some(q=>q[2]>0)){c.strokeStyle='rgba(92,200,255,.55)';seg(fpp)}
   const[x,y,z]=pr(lo,la,rr);if(z>0||Math.hypot(x-cx,y-cy)>R){c.fillStyle='#5cc8ff';c.beginPath();c.arc(x,y,3.2,0,7);c.fill()}}
+ if(S.known&&v('g-kn'))for(const{k,C:KCo}of S.known){const col=KC[k.c][1],[lo,la]=subpt(KCo.sats[0],KCo,t);c.strokeStyle=col+'55';c.lineWidth=1;seg(Array.from({length:46},(_,i)=>{const[a,b]=subpt(KCo.sats[0],KCo,t+i*60);return pr(a,b)}));
+  const[x,y,z]=pr(lo,la,KCo.a/RE);if(z>0||Math.hypot(x-cx,y-cy)>R){c.fillStyle=col;c.beginPath();c.rect(x-3.5,y-3.5,7,7);c.fill();c.font='12px "IBM Plex Sans Arabic",sans-serif';c.textAlign='left';c.direction='ltr';c.fillStyle='#0008';c.fillText(k.n,x+7,y+5);c.fillStyle=col;c.fillText(k.n,x+6,y+4)}}
  const hh=Math.floor(G.t/60),mm=Math.floor(G.t%60);$('#o-t').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
  c.fillStyle='#e6f1eb';c.font='13px "IBM Plex Sans Arabic",sans-serif';c.textAlign='left';c.direction='ltr';c.fillText(`${C.sats.length} sat · ${f(O.p.h,0)} km · i ${f(O.p.inc,0)}°`,12,H-12)}
 new ResizeObserver(()=>drawGlobe()).observe($('#globe-cv'));
-$('#g-t').addEventListener('input',()=>{G.t=v('g-t');drawGlobe()});
+$('#g-t').addEventListener('input',()=>{G.t=v('g-t');drawGlobe()});$('#g-kn').addEventListener('change',drawGlobe);
 const anim=(ts)=>{if(!G.play)return;const dt=G.last?Math.min(100,ts-G.last):16;G.last=ts;G.t=(G.t+dt/1000*2)%1440;$('#g-t').value=Math.floor(G.t);drawGlobe();requestAnimationFrame(anim)};
 $('#g-play').addEventListener('click',()=>{G.play=!G.play;G.last=0;$('#g-play').textContent=G.play?'إيقاف الحركة':'تشغيل الحركة';if(G.play)requestAnimationFrame(anim)});
 $('#g-run').addEventListener('click',()=>{runOrbit();invalidate()});
