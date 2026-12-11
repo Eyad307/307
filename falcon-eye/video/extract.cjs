@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
+const grab=async(tab,sel,w,h)=>{await p.goto('file:///home/user/307/falcon-eye/index.html#'+tab);
+ await p.waitForFunction(()=>document.querySelector('#busy').textContent.includes('مكتمل'),null,{timeout:120000});
+ await p.evaluate(([s,w,h])=>{const f=document.querySelector(s).parentElement;f.style.width=w+'px';f.style.height=h+'px';f.style.minHeight=h+'px'},[sel,w,h]);
+ await p.waitForTimeout(300);return p.evaluate(s=>document.querySelector(s).innerHTML,sel)};
+const out={mem:{w:600,h:336,svg:await grab('memory','#m-fig',600,336)},leo:{w:810,h:150,svg:await grab('globe','#g-line',810,150)},mag:{w:550,h:260,svg:await grab('mag','#mg-rng',550,260)}};
+await p.goto('file:///home/user/307/falcon-eye/index.html#memory');await p.waitForFunction(()=>document.querySelector('#busy').textContent.includes('مكتمل'));
+out.strip=await p.evaluate(()=>[...document.querySelectorAll('#m-strip i')].map(i=>i.style.background));
+fs.writeFileSync('/home/user/307/falcon-eye/video/assets.json',JSON.stringify(out));console.log(Object.fromEntries(Object.entries(out).map(([k,v])=>[k,JSON.stringify(v).length])));await b.close()})();

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عين الصقر السعودي: ماذا قالت المحاكاة</title>
+<style>
+:root{--bg:#050d0a;--pn:#0b1813;--ln:#1f3d30;--ink:#e6f1eb;--mu:#95b8a6;--gr:#25c26e;--dg:#006c35;--sk:#5cc8ff;--al:#ff6b4a;--un:#f0c35a}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DejaVu Sans",sans-serif}
+#stage{position:relative;width:1920px;height:1080px;background:radial-gradient(90% 90% at 85% 0%,#0c3a24 0%,#06150f 45%,#050d0a 100%)}
+#grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px)}
+.scene{position:absolute;inset:0;padding:110px 150px;opacity:0}
+.kick{font-size:30px;color:var(--gr);font-weight:600;margin-bottom:14px}
+h1{font-size:120px;line-height:1.05;font-weight:700}
+h2{font-size:68px;line-height:1.1;font-weight:700;margin-bottom:22px}
+p.l{font-size:36px;line-height:1.5;color:var(--mu);max-width:1350px}
+.a{will-change:transform,opacity}
+.row{display:flex;gap:40px;align-items:stretch}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:22px;padding:34px 40px;flex:1}
+.big{font-size:118px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.cl{font-size:30px;color:var(--mu);margin-top:12px}
+.bars{margin-top:24px}
+.b{display:grid;grid-template-columns:330px 1fr 170px;align-items:center;gap:24px;margin:16px 0;font-size:32px}
+.t{height:44px;background:#10221a;border-radius:10px;overflow:hidden}
+.t i{display:block;height:100%;border-radius:10px;width:0}
+.n{font-size:40px;font-weight:700;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.verdict{display:inline-flex;align-items:center;gap:16px;font-size:40px;font-weight:700;padding:14px 30px;border-radius:999px;margin-top:30px}
+.v-ok{background:#0d3b26;color:#86e6b2}.v-mid{background:#3b300c;color:var(--un)}.v-bad{background:#3d1510;color:#ff9a82}
+.dot{width:22px;height:22px;border-radius:50%;background:currentColor}
+.chip{display:inline-block;font-size:30px;padding:10px 24px;border-radius:999px;margin:8px 0 8px 14px;border:2px solid}
+.fig{background:var(--pn);border:1px solid var(--ln);border-radius:22px;overflow:hidden;position:relative}
+.fig svg{display:block;width:100%;height:100%;direction:ltr;font-family:"IBM Plex Sans Arabic",sans-serif}
+.wipe{position:absolute;inset:0;background:var(--pn);transform-origin:right center}
+.strip{display:flex;direction:ltr;gap:2px;height:34px;margin-top:18px}.strip i{flex:1}
+table{border-collapse:collapse;width:100%;font-size:38px}
+td{padding:20px 14px;border-bottom:1px solid var(--ln)}
+td.v{text-align:left;font-weight:700}
+.note{font-size:26px;color:var(--mu);position:absolute;bottom:56px;right:150px;left:150px}
+.globe{position:absolute;left:140px;top:170px;width:700px;height:700px}
+</style></head>
+<body><div id="stage"><div id="grain"></div>
+
+<!-- 1 العنوان -->
+<section class="scene" data-s="0" data-e="7">
+ <svg class="globe a" data-in="0" viewBox="-360 -360 720 720">
+  <defs><radialGradient id="gg" cx="35%" cy="30%"><stop offset="0" stop-color="#1b4a63"/><stop offset=".7" stop-color="#0c2533"/><stop offset="1" stop-color="#061219"/></radialGradient></defs>
+  <circle r="300" fill="url(#gg)" stroke="#5cc8ff55" stroke-width="3"/>
+  <g fill="none" stroke="#9fc8b322" stroke-width="2"><ellipse rx="300" ry="90"/><ellipse rx="300" ry="190"/><ellipse rx="90" ry="300"/><ellipse rx="190" ry="300"/><line x1="-300" x2="300"/><line y1="-300" y2="300"/></g>
+  <path d="M-20,-60 L40,-70 L95,-30 L110,20 L70,70 L20,80 L-25,40 L-45,-10 Z" fill="#006c35cc" stroke="#25c26e" stroke-width="3"/>
+  <g id="orb"><ellipse rx="345" ry="120" fill="none" stroke="#5cc8ff66" stroke-width="2" transform="rotate(-25)"/><circle id="sat" r="9" fill="#5cc8ff"/></g>
+ </svg>
+ <div style="position:absolute;right:150px;top:300px;width:900px">
+  <div class="kick a" data-in=".3">مشروع بحثي · محاكاة غير تشغيلية</div>
+  <h1 class="a" data-in=".5">عين الصقر السعودي</h1>
+  <p class="l a" data-in="1.1" style="margin-top:26px;font-size:44px;color:var(--ink)">ست أفكار للإنذار المبكر.<br>ماذا قالت المحاكاة عن كل واحدة؟</p>
+ </div>
+</section>
+
+<!-- 2 المنهج -->
+<section class="scene" data-s="7" data-e="14">
+ <div class="kick a" data-in="0">كيف اختبرنا الأفكار</div>
+ <h2 class="a" data-in=".2">تجارب مونت كارلو على بيانات اصطناعية</h2>
+ <div class="row" style="margin-top:50px">
+  <div class="card a" data-in=".6"><div class="big"><span class="cnt" data-to="10000" data-d="0" data-in=".8"></span></div><div class="cl">حدث اصطناعي لكل سيناريو</div></div>
+  <div class="card a" data-in=".9"><div class="big"><span class="cnt" data-to="300" data-d="0" data-in="1.1"></span></div><div class="cl">تجربة لانقطاع البيانات</div></div>
+  <div class="card a" data-in="1.2"><div class="big"><span class="cnt" data-to="840" data-d="0" data-in="1.4"></span></div><div class="cl">تجربة للمقياس المغناطيسي</div></div>
+ </div>
+ <p class="l a" data-in="2.2" style="margin-top:46px">كل سيناريو يُختبر على الأحداث نفسها، فالفرق بين النتائج يأتي من الفكرة لا من الحظ.</p>
+ <div class="note a" data-in="2.6">كل البيانات والسيناريوهات اصطناعية. الأرقام تعتمد على افتراضات معلنة، ولا تمثل أداء أي نظام حقيقي.</div>
+</section>
+
+<!-- 3 الدمج -->
+<section class="scene" data-s="14" data-e="26">
+ <div class="kick a" data-in="0">الفكرة 1</div>
+ <h2 class="a" data-in=".2">دمج مصادر الاستشعار</h2>
+ <p class="l a" data-in=".5">رادار وحده، مقابل رادار ومستشعرات أرضية وفضائية وسلبية وبيانات طقس معاً.</p>
+ <div class="bars">
+  <div class="kick a" data-in="1" style="margin-top:30px;color:var(--mu)">معدل الاكتشاف</div>
+  <div class="b a" data-in="1.1"><span>رادار وحده</span><span class="t"><i class="bar" data-w="69.7" data-in="1.3" style="background:#4f7a66"></i></span><span class="n"><span class="cnt" data-to="69.7" data-d="1" data-in="1.3" data-sfx="%"></span></span></div>
+  <div class="b a" data-in="1.4"><span>دمج المصادر</span><span class="t"><i class="bar" data-w="77.2" data-in="1.6" style="background:var(--gr)"></i></span><span class="n" style="color:var(--gr)"><span class="cnt" data-to="77.2" data-d="1" data-in="1.6" data-sfx="%"></span></span></div>
+  <div class="kick a" data-in="3" style="margin-top:30px;color:var(--mu)">الإنذار الكاذب</div>
+  <div class="b a" data-in="3.1"><span>رادار وحده</span><span class="t"><i class="bar" data-w="18.7" data-in="3.3" data-max="40" style="background:#7a4a3e"></i></span><span class="n"><span class="cnt" data-to="18.7" data-d="1" data-in="3.3" data-sfx="%"></span></span></div>
+  <div class="b a" data-in="3.4"><span>دمج المصادر</span><span class="t"><i class="bar" data-w="8.2" data-in="3.6" data-max="40" style="background:var(--al)"></i></span><span class="n" style="color:var(--al)"><span class="cnt" data-to="8.2" data-d="1" data-in="3.6" data-sfx="%"></span></span></div>
+ </div>
+ <div class="verdict v-ok a" data-in="5.5"><span class="dot"></span>تحسن مثبت: الإنذار الكاذب أقل من النصف</div>
+</section>
+
+<!-- 4 الذكاء الاصطناعي -->
+<section class="scene" data-s="26" data-e="35">
+ <div class="kick a" data-in="0">الفكرة 2</div>
+ <h2 class="a" data-in=".2">الذكاء الاصطناعي يصنّف كل حدث</h2>
+ <div class="a" data-in=".6" style="margin-top:20px">
+  <span class="chip" style="color:#25c26e">موثوقة</span><span class="chip" style="color:#8c9a93">غير مكتملة</span><span class="chip" style="color:#f0c35a">متعارضة</span><span class="chip" style="color:#ff6b4a">إنذار محتمل</span><span class="chip" style="color:#5cc8ff">إنذار كاذب مرجّح</span>
+ </div>
+ <div class="row" style="margin-top:44px">
+  <div class="card a" data-in="1.4"><div class="big"><span class="cnt" data-to="76.7" data-d="1" data-in="1.6" data-sfx="%"></span></div><div class="cl">دقة التصنيف من مصدر واحد</div></div>
+  <div class="card a" data-in="1.9" style="border-color:var(--gr)"><div class="big" style="color:var(--gr)"><span class="cnt" data-to="86.0" data-d="1" data-in="2.1" data-sfx="%"></span></div><div class="cl">دقة التصنيف مع دمج المصادر</div></div>
+ </div>
+ <p class="l a" data-in="3.2" style="margin-top:36px">كل نتيجة تخرج معها درجة ثقة، والنموذج يقول «غير مكتملة» حين تنقصه البيانات بدل أن يخمّن.</p>
+ <div class="verdict v-ok a" data-in="4.6"><span class="dot"></span>مفيد: يعمل فوق الدمج لا بدونه</div>
+</section>
+
+<!-- 5 السلبي -->
+<section class="scene" data-s="35" data-e="44">
+ <div class="kick a" data-in="0">الفكرة 3</div>
+ <h2 class="a" data-in=".2">الاستشعار السلبي</h2>
+ <p class="l a" data-in=".5">يلتقط الانبعاثات الراديوية فقط. الطائرات المدنية تبث هويتها، فيساعد النظام على استبعادها.</p>
+ <div class="row" style="margin-top:46px">
+  <div class="card a" data-in="1.2"><div class="cl" style="margin:0 0 10px">بدونه</div><div class="big" style="font-size:84px">71.0% <span style="font-size:40px;color:var(--mu)">اكتشاف</span></div><div class="big" style="font-size:84px;color:#ff9a82">10.7% <span style="font-size:40px;color:var(--mu)">كاذب</span></div></div>
+  <div class="card a" data-in="1.8" style="border-color:var(--gr)"><div class="cl" style="margin:0 0 10px">معه</div><div class="big" style="font-size:84px;color:var(--gr)">77.2% <span style="font-size:40px;color:var(--mu)">اكتشاف</span></div><div class="big" style="font-size:84px;color:var(--al)">8.2% <span style="font-size:40px;color:var(--mu)">كاذب</span></div></div>
+ </div>
+ <div class="verdict v-ok a" data-in="3.4"><span class="dot"></span>تحسن مثبت: +8.7 نقطة صافي فائدة</div>
+</section>
+
+<!-- 6 الذاكرة -->
+<section class="scene" data-s="44" data-e="56">
+ <div class="kick a" data-in="0">الفكرة 4</div>
+ <h2 class="a" data-in=".2">الذاكرة الذكية عند انقطاع البيانات</h2>
+ <div style="display:grid;grid-template-columns:900px 1fr;gap:44px;margin-top:10px">
+  <div class="fig a" data-in=".5" style="width:900px;height:504px">{{MEM}}<div class="wipe" data-in=".9" data-dur="4"></div></div>
+  <div>
+   <div class="card a" data-in="2.4" style="margin-bottom:16px;padding:22px 32px"><div class="big" style="font-size:76px;color:var(--gr)">−<span class="cnt" data-to="28" data-d="0" data-in="2.6" data-sfx="%"></span></div><div class="cl">خطأ أقل من الاكتفاء بآخر قيمة</div></div>
+   <div class="card a" data-in="3.4" style="margin-bottom:16px;padding:22px 32px"><div class="big" style="font-size:76px;color:var(--un)"><span class="cnt" data-to="95" data-d="0" data-in="3.6" data-sfx="%"></span></div><div class="cl">الحقيقة داخل منطقة الثقة المعلنة</div></div>
+   <div class="card a" data-in="4.4" style="padding:22px 32px"><div class="big" style="font-size:76px;color:var(--al)"><span class="cnt" data-to="53" data-d="0" data-in="4.6" data-sfx="%"></span></div><div class="cl">من الانقطاع أعلن «غير معروف»</div></div>
+  </div>
+ </div>
+ <div class="strip a" data-in="1">{{STRIP}}</div>
+ <div class="verdict v-ok a" data-in="7.2" style="margin-top:18px"><span class="dot"></span>مفيدة بحدود: لا تدّعي معرفة ما لم تره</div>
+</section>
+
+<!-- 7 الأقمار -->
+<section class="scene" data-s="56" data-e="66">
+ <div class="kick a" data-in="0">الفكرة 5</div>
+ <h2 class="a" data-in=".2">أقمار المدار المنخفض</h2>
+ <div class="row" style="margin-top:10px">
+  <div class="card a" data-in=".6"><div class="big" style="color:var(--al)"><span class="cnt" data-to="8" data-d="0" data-in=".8" data-sfx="%"></span></div><div class="cl">تغطية المملكة بـ 16 قمراً على 550 كم</div></div>
+  <div class="card a" data-in="1"><div class="big" style="color:var(--al)"><span class="cnt" data-to="3.3" data-d="1" data-in="1.2" data-sfx="%"></span></div><div class="cl">من بكسل واحد يملؤه جسم طوله 2 م</div></div>
+ </div>
+ <div class="fig a" data-in="1.8" style="width:1620px;height:300px;margin-top:30px">{{LEO}}<div class="wipe" data-in="2.1" data-dur="3"></div></div>
+ <p class="l a" data-in="2.4" style="font-size:28px;margin-top:10px">نسبة المملكة المغطاة خلال 24 ساعة. المساحات المرجانية: لا قمر فوق المملكة.</p>
+ <div class="verdict v-mid a" data-in="5.6"><span class="dot"></span>لا فرق عملي في الإنذار اللحظي</div>
+</section>
+
+<!-- 8 المغناطيسي -->
+<section class="scene" data-s="66" data-e="75">
+ <div class="kick a" data-in="0">الفكرة 6</div>
+ <h2 class="a" data-in=".2">المقياس المغناطيسي</h2>
+ <div style="display:grid;grid-template-columns:1100px 1fr;gap:44px;margin-top:20px">
+  <div class="fig a" data-in=".5" style="width:1100px;height:520px">{{MAG}}<div class="wipe" data-in=".8" data-dur="2.5"></div></div>
+  <div>
+   <div class="card a" data-in="2.2" style="margin-bottom:24px"><div class="big" style="color:var(--al)"><span class="cnt" data-to="1.4" data-d="1" data-in="2.4"></span> م</div><div class="cl">أقصى مدى لرصد جسم صغير</div></div>
+   <div class="card a" data-in="3"><div class="big" style="color:var(--al)"><span class="cnt" data-to="0" data-d="0" data-in="3.2" data-sfx="%"></span></div><div class="cl">احتمال الرصد على بعد 100 م</div></div>
+  </div>
+ </div>
+ <p class="l a" data-in="3.8" style="margin-top:18px;font-size:30px">المجال يضعف مع مكعب المسافة: ضعف المسافة يعني ثُمن الإشارة.</p>
+ <div class="verdict v-bad a" data-in="5"><span class="dot"></span>محدود جداً: لا يصلح للمراقبة الجوية</div>
+</section>
+
+<!-- 9 لوحة النتائج -->
+<section class="scene" data-s="75" data-e="84">
+ <h2 class="a" data-in="0">النتيجة لكل فكرة</h2>
+ <table>
+  <tr class="a" data-in=".4"><td>دمج مصادر الاستشعار</td><td class="v" style="color:var(--gr)">تحسن مثبت</td></tr>
+  <tr class="a" data-in=".8"><td>الذكاء الاصطناعي ودرجة الثقة</td><td class="v" style="color:var(--gr)">مفيد مع الدمج</td></tr>
+  <tr class="a" data-in="1.2"><td>الاستشعار السلبي</td><td class="v" style="color:var(--gr)">تحسن مثبت</td></tr>
+  <tr class="a" data-in="1.6"><td>الذاكرة الذكية</td><td class="v" style="color:var(--gr)">مفيدة بحدود</td></tr>
+  <tr class="a" data-in="2"><td>أقمار المدار المنخفض</td><td class="v" style="color:var(--un)">لا فرق عملي</td></tr>
+  <tr class="a" data-in="2.4"><td>المقياس المغناطيسي</td><td class="v" style="color:var(--al)">محدود جداً</td></tr>
+ </table>
+</section>
+
+<!-- 10 الخلاصة -->
+<section class="scene" data-s="84" data-e="93">
+ <div class="kick a" data-in="0">الخلاصة</div>
+ <h2 class="a" data-in=".2" style="font-size:76px;max-width:1500px">الدمج والذاكرة يستحقان البحث والتطوير.<br><span style="color:var(--un)">الأقمار والمغناطيسية تحتاج إعادة تصميم.</span></h2>
+ <div class="row" style="margin-top:40px">
+  <div class="card a" data-in="1.4"><div class="cl" style="margin:0 0 12px;color:var(--gr)">الخطوة التالية</div><div style="font-size:36px;line-height:1.45">بيانات مدنية حقيقية لمعايرة الافتراضات: الطيران المدني، رادارات الطقس، هجرة الطيور.</div></div>
+  <div class="card a" data-in="2"><div class="cl" style="margin:0 0 12px;color:var(--gr)">تكلفة النموذج البحثي الأولي</div><div class="big" style="font-size:96px">1.55 <span style="font-size:44px">مليون ر.س</span></div><div class="cl">تقدير تخطيطي من افتراضات</div></div>
+ </div>
+ <div class="note a" data-in="3">محاكاة بحثية تعليمية ببيانات اصطناعية. لا تمثل قدرة تشغيلية، ولا تحاكي توجيه أو اعتراض أي شيء.</div>
+</section>
+</div>
+<script>
+{
+const DUR=93,ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3),cl=x=>Math.max(0,Math.min(1,x));
+const nf=d=>new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e}));
+window.DURATION=DUR;
+window.seek=t=>{
+ for(const{el,s,e}of scenes){const L=t-s,on=t>=s&&t<e;let o=0;if(on)o=Math.min(cl(L/.5),cl((e-t)/.5));el.style.opacity=o;el.style.visibility=on?'visible':'hidden';if(!on)continue;
+  for(const a of el.querySelectorAll('.a')){const p=ease((L-(+a.dataset.in||0))/.7);a.style.opacity=p;a.style.transform=`translateY(${(1-p)*36}px)`}
+  for(const b of el.querySelectorAll('.bar')){const p=ease((L-+b.dataset.in)/1.3),mx=+(b.dataset.max||100);b.style.width=(b.dataset.w/mx*100*p)+'%'}
+  for(const c of el.querySelectorAll('.cnt')){const p=ease((L-+c.dataset.in)/1.3),d=+c.dataset.d;c.textContent=nf(d).format(+c.dataset.to*p)+(c.dataset.sfx||'')}
+  for(const w of el.querySelectorAll('.wipe')){const p=ease((L-+w.dataset.in)/+w.dataset.dur);w.style.transform=`scaleX(${1-p})`}
+ }
+ const sat=document.getElementById('sat'),ang=t*0.9;sat.setAttribute('cx',345*Math.cos(ang));sat.setAttribute('cy',120*Math.sin(ang));sat.setAttribute('transform','rotate(-25)');
+};
+seek(0);
+}
+</script>
+</body></html>
