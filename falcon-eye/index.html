@@ -105,7 +105,7 @@ footer{color:var(--mu);font-size:13px}
   <div class="row noprint"><button class="go" id="run-all">تشغيل كل الاختبارات</button><span class="busy" id="busy"></span></div>
  </div>
  <nav class="noprint" aria-label="أقسام المحاكاة">
-  <a href="#globe">الأرض والأقمار</a><a href="#sources">مصادر البيانات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#memory">الذاكرة الذكية</a><a href="#mag">الضوضاء المغناطيسية</a><a href="#acoustic">الشبكة الصوتية</a><a href="#geo">سياق الطقس</a><a href="#compare">مقارنة النتائج</a><a href="#report">التقرير العلمي</a>
+  <a href="#globe">الأرض والأقمار</a><a href="#sources">مصادر البيانات</a><a href="#ai">الذكاء الاصطناعي</a><a href="#memory">الذاكرة الذكية</a><a href="#mag">الضوضاء المغناطيسية</a><a href="#acoustic">الشبكة الصوتية</a><a href="#thermal">الكاميرات الحرارية</a><a href="#compare">مقارنة النتائج</a><a href="#report">التقرير العلمي</a>
  </nav>
 </div></header>
 
@@ -284,28 +284,34 @@ footer{color:var(--mu);font-size:13px}
  <div class="scroll"><table class="stack" id="k-facts"></table></div>
 </div></section>
 
-<!-- 5ج. سياق الطقس -->
-<section class="scr band" id="geo"><div class="wrap">
- <h2>فكرة جديدة: الأقمار كسياق لا ككاشف</h2>
- <p class="lead">بدل محاولة رؤية الأجسام الصغيرة من المدار، تُستخدم بيانات أقمار الطقس الثابتة (تغطية مستمرة وتحديث كل 10 إلى 15 دقيقة) لإخبار النظام بأن منطقة ما تمر بعاصفة غبار أو انعكاسات جوية. القمر لا يرصد أي جسم؛ هو فقط يساعد الذكاء الاصطناعي على الحذر من الإنذارات التي يسببها الطقس.</p>
+<!-- 5ج. الكاميرات الحرارية -->
+<section class="scr band" id="thermal"><div class="wrap">
+ <h2>فكرة جديدة: كاميرات حرارية ومستشعرات أشعة تحت حمراء</h2>
+ <p class="lead">بدل الأقمار: كاميرات حرارية أرضية حول المواقع المحمية ترى حرارة المحركات والبطاريات ليلاً ونهاراً، أو مستشعرات أشعة تحت حمراء بسيطة أرخص منها. الكاميرا ترى شكل الجسم وحركة أجنحته فتميّز الطائر من المحرك إذا كان قريباً بما يكفي. الغبار والرطوبة يمتصان الأشعة الحرارية فيقصر المدى.</p>
  <div class="grid">
   <div class="pn">
+   <label class="f">نوع المستشعر<select id="t-kind"><option value="cam" selected>كاميرا حرارية تصويرية (640 بكسل)</option><option value="pir">مستشعر أشعة تحت حمراء بسيط (غير تصويري)</option></select></label>
+   <label class="f">زاوية رؤية الكاميرا (درجة) <output id="o-fov"></output><input type="range" id="t-fov" min="5" max="60" step="1" value="25"></label>
+   <label class="f">عدد المستشعرات في كل موقع <output id="o-ncam"></output><input type="range" id="t-ncam" min="1" max="12" step="1" value="6"></label>
+   <label class="f">المسافة بين المواقع (كم) <output id="o-tsp"></output><input type="range" id="t-tsp" min="0.3" max="5" step="0.1" value="1.5"></label>
+   <label class="f">نسبة الأحداث داخل المواقع المغطاة <output id="o-tcov"></output><input type="range" id="t-tcov" min="0.05" max="1" step="0.05" value="0.3"></label>
    <label class="f">نسبة الأحداث تحت ظروف جوية صعبة <output id="o-frac"></output><input type="range" id="w-frac" min="0" max="0.6" step="0.05" value="0.3"></label>
-   <label class="f">دقة القمر في كشف الظرف الجوي <output id="o-acc"></output><input type="range" id="w-acc" min="0.3" max="1" step="0.05" value="0.85"></label>
-   <label class="f">فاصل التحديث (دقيقة) <output id="o-lag"></output><input type="range" id="w-lag" min="5" max="60" step="5" value="15"></label>
-   <button class="go" id="w-run">شغّل اختبار الأفكار الجديدة</button>
-   <p class="cap">هجرة الطيور لا تُرى من قمر ثابت، فكشفها مفترض ضعيفاً (30٪) مهما كانت الدقة.</p>
+   <button class="go" id="t-run">شغّل اختبار الأفكار الجديدة</button>
+   <p class="cap">زاوية أضيق تعني مدى أطول لكن قطاعاً أصغر من السماء. الظروف الصعبة نفسها تُطبَّق على الشبكة الصوتية.</p>
   </div>
   <div>
-   <div class="kpis" id="w-kpi"></div>
-   <h3 style="margin-top:6px">الإنذار الكاذب تحت كل ظرف: بدون السياق مقابل معه</h3>
-   <div class="bars" id="w-bars"></div>
+   <div class="kpis" id="t-kpi"></div>
+   <h3 style="margin-top:6px">أقصى مدى رصد لجسم صغير حسب زاوية الرؤية والجو</h3>
+   <div class="fig mid"><svg id="t-rng"></svg></div>
+   <p class="cap">الرصد عند تجاوز التباين الحراري الظاهر 5 أضعاف حساسية الكاشف (0.05 كلفن). الجسم الصغير مفترض بعرض 0.5 م وأدفأ من السماء بـ 8 كلفن. الخط المتقطع: المستشعر البسيط.</p>
   </div>
  </div>
- <h3>هل يضيف سياق الطقس شيئاً للدمج؟</h3>
- <div class="scroll"><table id="w-res" class="stack"></table></div>
+ <h3>احتمال الرصد مقابل المسافة الأفقية (جسم صغير على ارتفاع 100 م، جو صافٍ)</h3>
+ <div class="bars" id="t-pd"></div>
+ <h3>هل تضيف الكاميرات الحرارية شيئاً للدمج؟</h3>
+ <div class="scroll"><table id="t-res" class="stack"></table></div>
  <h3>حقائق وفرضيات</h3>
- <div class="scroll"><table class="stack" id="w-facts"></table></div>
+ <div class="scroll"><table class="stack" id="t-facts"></table></div>
 </div></section>
 
 <!-- 6. المقارنة -->
@@ -359,7 +365,7 @@ function saveSet(){try{const o={};$$('input,select').forEach(e=>{if(e.id&&!e.id.
 addEventListener('change',saveSet);
 
 /* مخرجات المنزلقات */
-const OUT={'g-h':x=>f(x,0),'g-inc':x=>f(x,0),'g-pl':x=>f(x,0),'g-per':x=>f(x,0),'g-eps':x=>f(x,0),'g-ifov':x=>f(x,0),'s-noise':x=>'×'+f(x,1),'s-conf':x=>pc(x,0),'s-gcov':x=>pc(x,0),'s-msp':x=>f(x,0),'s-tau':x=>f(x,2),'m-s':x=>f(x,0),'m-l':x=>f(x,0),'m-man':x=>f(x,1),'m-q':x=>f(x,1),'m-sig':x=>f(x,2),'m-k':x=>f(x,0),'m-ur':x=>f(x,1),'m-seed':x=>f(x,0),'g-mm':x=>{const m=10**x;return m<1?f(m,2):f(m,m<10?1:0)},'g-md':x=>f(x,0),'g-mv':x=>f(x,0),'g-tc':x=>f(x,2),'k-wind':x=>f(x,1),'k-mic':x=>f(x,0),'k-asp':x=>f(x,1),'k-acov':x=>pc(x,0),'w-frac':x=>pc(x,0),'w-acc':x=>pc(x,0),'w-lag':x=>f(x,0)};
+const OUT={'g-h':x=>f(x,0),'g-inc':x=>f(x,0),'g-pl':x=>f(x,0),'g-per':x=>f(x,0),'g-eps':x=>f(x,0),'g-ifov':x=>f(x,0),'s-noise':x=>'×'+f(x,1),'s-conf':x=>pc(x,0),'s-gcov':x=>pc(x,0),'s-msp':x=>f(x,0),'s-tau':x=>f(x,2),'m-s':x=>f(x,0),'m-l':x=>f(x,0),'m-man':x=>f(x,1),'m-q':x=>f(x,1),'m-sig':x=>f(x,2),'m-k':x=>f(x,0),'m-ur':x=>f(x,1),'m-seed':x=>f(x,0),'g-mm':x=>{const m=10**x;return m<1?f(m,2):f(m,m<10?1:0)},'g-md':x=>f(x,0),'g-mv':x=>f(x,0),'g-tc':x=>f(x,2),'k-wind':x=>f(x,1),'k-mic':x=>f(x,0),'k-asp':x=>f(x,1),'k-acov':x=>pc(x,0),'w-frac':x=>pc(x,0),'t-fov':x=>f(x,0),'t-ncam':x=>f(x,0),'t-tsp':x=>f(x,1),'t-tcov':x=>pc(x,0)};
 const outs=()=>{for(const[k,fn]of Object.entries(OUT)){const o=document.getElementById('o-'+k.split('-')[1]);if(o)o.textContent=fn(v(k))}};
 for(const k of Object.keys(OUT))document.getElementById(k).addEventListener('input',outs);
 
@@ -581,10 +587,15 @@ function renderMag(){const M=S.mag,{one}=M;
 $('#mg-run').addEventListener('click',()=>busy(()=>{runMag();invalidate()}));
 
 /* ===== 5ب-5ج. الفكرتان الجديدتان: الشبكة الصوتية وسياق الطقس ===== */
-SN.acou='شبكة صوتية';SN.geo='سياق طقس (قمر ثابت)';
-const DETX=[...DET,'acou'],AENV={rural:['ريفية',35],sub:['ضواحٍ',45],urban:['حضرية',55]},ASL={low:85,mid:115,coop:140,bird:50},ADT=10;
+SN.acou='شبكة صوتية';SN.geo='سياق طقس (قمر ثابت)';SN.ir='حراري / أشعة تحت حمراء';
+const DETX=[...DET,'acou','ir'],AENV={rural:['ريفية',35],sub:['ضواحٍ',45],urban:['حضرية',55]},ASL={low:85,mid:115,coop:140,bird:50},ADT=10;
 const CT=[['dust','عاصفة غبار',.45],['anap','انعكاسات جوية',.30],['migr','هجرة طيور',.25]];
-const acP=()=>({sp:v('k-asp'),cov:v('k-acov'),mic:v('k-mic'),env:v('k-amb'),wind:v('k-wind')}),wxP=()=>({frac:v('w-frac'),acc:v('w-acc'),lag:v('w-lag')});
+const acP=()=>({sp:v('k-asp'),cov:v('k-acov'),mic:v('k-mic'),env:v('k-amb'),wind:v('k-wind')}),wxP=()=>({frac:v('w-frac'),acc:.85,lag:15,T:thP()}),thP=()=>({kind:v('t-kind'),fov:v('t-fov'),n:v('t-ncam'),sp:v('t-tsp'),cov:v('t-tcov')});
+// الحراري: [العرض م، فرق الحرارة عن الخلفية كلفن]
+const IRC={low:[.5,8],mid:[2,15],coop:[30,30],bird:[.3,12]},NETD=.05,PIRIF=5*D,irSig=(adv,ct)=>adv?(ct==='dust'?3:ct==='anap'?.6:.25):.25;
+const tIF=T=>T.kind==='cam'?T.fov*D/640:PIRIF,tSNR=(w,dT,r,sig,IF)=>dT*Math.exp(-sig*r/1000)*Math.min(1,w/(r*IF))**2/NETD;
+function tRange(w,dT,sig,IF){let lo=1,hi=8e4;if(tSNR(w,dT,lo,sig,IF)<5)return 0;for(let i=0;i<60;i++){const m=Math.sqrt(lo*hi);tSNR(w,dT,m,sig,IF)>=5?lo=m:hi=m}return lo}
+const tSector=T=>Math.min(1,T.n*(T.kind==='cam'?T.fov:90)/360);
 const dbs=(a,b)=>10*Math.log10(10**(a/10)+10**(b/10)),windN=w=>30+25*Math.log10(1+w);
 const aNoise=(A,dust)=>dbs(AENV[A.env][1],windN(A.wind+(dust?9:0)));
 const aSNR=(SL,r,N,mic)=>SL-20*Math.log10(Math.max(1,r))-.005*r-N+10*Math.log10(mic)+18;
@@ -592,7 +603,7 @@ function aRange(SL,N,mic){let lo=1,hi=5e4;if(aSNR(SL,lo,N,mic)<ADT)return 0;for(
 const erf=x=>{const s=Math.sign(x),a=Math.abs(x),t=1/(1+.3275911*a);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a))},Phi=x=>.5*(1+erf(x/Math.SQRT2));
 const aPfa=(A,dust)=>.02*(A.env==='urban'?2:1)*(1+(A.wind+(dust?9:0))/10);
 // متغيرات إضافية لكل حدث من تيار عشوائي مستقل، فلا تتغير أحداث التجارب الأصلية
-function xinfo(ev){if(ev.X)return ev.X;const r=rng(((ev.R[13]*4294967296)>>>0)^0x9E3779B9),u=Array.from({length:12},()=>r()),g=Array.from({length:4},()=>gs(r));let t=u[1],ci=0;for(;ci<2;ci++){t-=CT[ci][2];if(t<0)break}return ev.X={u,g,ct:ci}}
+function xinfo(ev){if(ev.X)return ev.X;const r=rng(((ev.R[13]*4294967296)>>>0)^0x9E3779B9),u=Array.from({length:12},()=>r()),g=Array.from({length:4},()=>gs(r)),vv=Array.from({length:8},()=>r()),gg=Array.from({length:2},()=>gs(r));let t=u[1],ci=0;for(;ci<2;ci++){t-=CT[ci][2];if(t<0)break}return ev.X={u,g,v:vv,gg,ct:ci}}
 function obsX(ev,cfg,E,A,W){const o=observe(ev,cfg,E),X=xinfo(ev),P=CP[ev.c],adv=X.u[0]<W.frac,ct=CT[X.ct][0],nm=cfg.noise||1,dust=adv&&ct==='dust';o.adv=adv;o.ct=X.ct;
  if(adv){if(ev.c==='clut'){o.radar.d=X.u[2]<.92?1:0;o.radar.z+=1.7;o.ground.d=X.u[3]<(ct==='dust'?.6:.5)?1:0;o.ground.z+=1}else if(dust){o.radar.d=o.radar.d&&X.u[2]<.9?1:0;o.ground.d=o.ground.d&&X.u[3]<.6?1:0}}
  const N=aNoise(A,dust),rh=Math.sqrt(X.u[4])*A.sp*1000/2,alt=P.alt[0]+ev.R[8]*(P.alt[1]-P.alt[0]),rr=Math.hypot(rh,alt);
@@ -600,7 +611,12 @@ function obsX(ev,cfg,E,A,W){const o=observe(ev,cfg,E),X=xinfo(ev),P=CP[ev.c],adv
  const snr=SL==null?-99:aSNR(SL,rr,N,A.mic)+3*X.g[0];let d=snr>ADT?1:0,tonal=0;if(d)tonal=ev.c==='clut'?X.u[6]<.1:X.u[6]<.85;
  if(!d&&X.u[7]<aPfa(A,dust)){d=1;tonal=X.u[8]<.3}
  o.acou={a:X.u[9]<A.cov?1:0,d,z:(d?(tonal?1:-1)*Math.min(4,1+Math.max(0,snr-ADT)/8):0)+X.g[1]*.3*nm,snr,rr};
- const ph=ct==='migr'?.3:W.acc*Math.max(.3,1-W.lag/120);o.geo={obs:adv?(X.u[10]<ph?1:0):(X.u[10]<.05?1:0)};return o}
+ const ph=ct==='migr'?.3:W.acc*Math.max(.3,1-W.lag/120);o.geo={obs:adv?(X.u[10]<ph?1:0):(X.u[10]<.05?1:0)};
+ const T=W.T,V=X.v,IF=tIF(T),sig=irSig(adv,ct),rt=Math.hypot(Math.sqrt(V[1])*T.sp*1000/2,alt);let tg=IRC[ev.c]??null;if(ev.c==='clut')tg=X.u[5]<(adv&&ct==='migr'?.9:.4)?IRC.bird:null;
+ const tsnr=tg?tSNR(tg[0],tg[1],rt,sig,IF)*Math.exp(.25*X.gg[0]):0,npx=tg?tg[0]/(rt*IF):0;let td=tsnr>5?1:0,motor=0;
+ if(td){const ok=T.kind==='cam'&&npx>=4?V[2]<.9:V[2]<.55;motor=(ev.c!=='clut')===ok}
+ const tpfa=T.kind==='cam'?.015*(adv&&ct!=='migr'?2:1):.06*(adv?1.5:1);if(!td&&V[3]<tpfa){td=1;motor=V[2]<.5}
+ o.ir={a:V[4]<T.cov&&V[5]<tSector(T)?1:0,d:td,z:(td?(T.kind==='cam'?(motor?1:-1)*Math.min(4,1+Math.log2(1+tsnr/5)):1):0)+X.gg[1]*.3*nm,snr:tsnr,rr:rt,npx};return o}
 const cz=z=>Math.max(-4,Math.min(8,z));
 function featsX(ev,cfg,E,A,W,dropR){const o=obsX(ev,cfg,E,A,W),used=[],x=[];
  for(const s of DETX){let a=cfg.use.includes(s)&&!cfg.out.includes(s)&&o[s].a===1;if(a&&dropR&&dropR()<cfg.drop)a=false;if(a)used.push(s);o[s].on=a}
@@ -611,9 +627,9 @@ function featsX(ev,cfg,E,A,W,dropR){const o=obsX(ev,cfg,E,A,W),used=[],x=[];
 function getModelX(seed,E,gcov,A,W){const key=['X',seed,E.spaceAvail.toFixed(4),E.gsd.toFixed(3),E.magSig.toFixed(4),E.magSpacing,gcov,JSON.stringify(A),JSON.stringify(W)].join('|');if(MODELS[key])return MODELS[key];
  const r=rng(90000+seed*104729),dr=rng(17+seed),X=[],y=[];for(let i=0;i<5000;i++){const ev=genEv(r),cfg={use:[...DETX,'env','geo'],out:[],noise:1+2*dr(),conf:dr()<.5?0:.2,gcov,drop:.3};X.push(featsX(ev,cfg,E,A,W,dr).x);y.push(ev.pos)}
  return MODELS[key]=timed(()=>trainLR(X,y))}
-function evalX(cfg,{N,R,tau,E,A,W}){const o={tp:0,fn:0,fp:0,tn:0,n:0,alarm:[],truth:[],adv:[],ct:[],ain:[],ps:[]};
+function evalX(cfg,{N,R,tau,E,A,W}){const o={tp:0,fn:0,fp:0,tn:0,n:0,alarm:[],truth:[],adv:[],ct:[],ain:[],tin:[],ps:[]};
  for(let k=0;k<R;k++){const M=getModelX(k,E,cfg.gcov,A,W),r=rng(1000+k*7919);for(let i=0;i<N;i++){const ev=genEv(r),F=featsX(ev,cfg,E,A,W,null),p=pred(M.w,F.x),al=p>=tau?1:0;
-  o.n++;o.ps.push(p);o.alarm.push(al);o.truth.push(ev.pos);o.adv.push(F.o.adv?1:0);o.ct.push(F.o.ct);o.ain.push(F.o.acou.a);if(ev.pos)al?o.tp++:o.fn++;else al?o.fp++:o.tn++}}
+  o.n++;o.ps.push(p);o.alarm.push(al);o.truth.push(ev.pos);o.adv.push(F.o.adv?1:0);o.ct.push(F.o.ct);o.ain.push(F.o.acou.a);o.tin.push(F.o.ir.a);if(ev.pos)al?o.tp++:o.fn++;else al?o.fp++:o.tn++}}
  const P=o.tp+o.fn,Nn=o.fp+o.tn;return Object.assign(o,{dr:o.tp/P,far:o.fp/Nn,acc:(o.tp+o.tn)/o.n,auc:aucOf(o)})}
 // مساحة تحت منحنى ROC: مقياس لا يعتمد على عتبة الإنذار
 function aucOf(o,m){const ix=[];for(let i=0;i<o.n;i++)if(!m||m(i))ix.push(i);ix.sort((a,b)=>o.ps[a]-o.ps[b]);let rk=0,sp=0,np=0,nn=0;for(let j=0;j<ix.length;){let k=j;while(k<ix.length&&o.ps[ix[k]]===o.ps[ix[j]])k++;const r=(j+k+1)/2;for(let q=j;q<k;q++)if(o.truth[ix[q]]){sp+=r;np++}else nn++;j=k}return(sp-np*(np+1)/2)/(np*nn)}
@@ -622,14 +638,14 @@ function drAtFar(o,far,m){const neg=[],pos=[];for(let i=0;i<o.n;i++){if(m&&!m(i)
 function subRate(o,m){let tp=0,P=0,fp=0,Nn=0;for(let i=0;i<o.n;i++){if(!m(i))continue;if(o.truth[i]){P++;tp+=o.alarm[i]}else{Nn++;fp+=o.alarm[i]}}return{dr:tp/P,far:fp/Nn,P,Nn}}
 function pairJm(A,B,m){const T=A.truth;let np=0,nn=0,bp=0,cp=0,bn=0,cn=0;for(let i=0;i<T.length;i++){if(m&&!m(i))continue;const a=A.alarm[i],b=B.alarm[i];if(T[i]){np++;if(a&&!b)bp++;if(!a&&b)cp++}else{nn++;if(a&&!b)bn++;if(!a&&b)cn++}}
  const dDR=(cp-bp)/np,dFA=(cn-bn)/nn,v1=((bp+cp)-(cp-bp)**2/np)/np**2,v2=((bn+cn)-(cn-bn)**2/nn)/nn**2,dJ=dDR-dFA,se=Math.sqrt(Math.max(0,v1+v2));return{dDR,dFA,dJ,lo:dJ-1.96*se,hi:dJ+1.96*se}}
-const XS=[{id:'x0',n:'دمج المصادر الحالية (أساس المقارنة)',use:ALL},{id:'x1',n:'+ الشبكة الصوتية',use:[...ALL,'acou']},{id:'x2',n:'+ سياق الطقس من القمر الثابت',use:[...ALL,'geo']},{id:'x3',n:'+ الفكرتان معاً',use:[...ALL,'acou','geo']}];
+const XS=[{id:'x0',n:'دمج المصادر الحالية (أساس المقارنة)',use:ALL},{id:'x1',n:'+ الشبكة الصوتية',use:[...ALL,'acou']},{id:'x4',n:'+ الكاميرات الحرارية / الأشعة تحت الحمراء',use:[...ALL,'ir']},{id:'x5',n:'+ الصوتية والحرارية معاً',use:[...ALL,'acou','ir']},{id:'x2',n:'+ سياق الطقس من القمر الثابت (فكرة مستبدلة)',use:[...ALL,'geo']}];
 async function runNew(){const E=envE(),tau=v('s-tau'),A=acP(),W=wxP(),N=2000,R=3,res={};
  for(const sc of XS){$('#busy').textContent='جارٍ اختبار: '+sc.n;await tick();res[sc.id]=timed(()=>evalX({use:sc.use,out:[],noise:1,conf:0,gcov:v('s-gcov'),drop:0},{N,R,tau,E,A,W}))}
- const x0=res.x0,ain=i=>x0.ain[i],adv=i=>x0.adv[i];
- S.nx={A,W,N,R,tau,res,g:{ac:pairJm(x0,res.x1),acIn:pairJm(x0,res.x1,ain),geo:pairJm(x0,res.x2),geoAdv:pairJm(x0,res.x2,adv),both:pairJm(x0,res.x3)},
+ const x0=res.x0,ain=i=>x0.ain[i],tin=i=>x0.tin[i],adv=i=>x0.adv[i],tinAdv=i=>x0.tin[i]&&x0.adv[i];
+ S.nx={A,W,N,R,tau,res,g:{ac:pairJm(x0,res.x1),acIn:pairJm(x0,res.x1,ain),geo:pairJm(x0,res.x2),geoAdv:pairJm(x0,res.x2,adv),ir:pairJm(x0,res.x4),irIn:pairJm(x0,res.x4,tin),irInAdv:pairJm(x0,res.x4,tinAdv),both:pairJm(x0,res.x5)},tinR:{b:subRate(x0,tin),w:subRate(res.x4,tin)},
   byCt:CT.map((c,k)=>({n:c[1],b:subRate(x0,i=>x0.adv[i]&&x0.ct[i]===k),w:subRate(res.x2,i=>x0.adv[i]&&x0.ct[i]===k)})),norm:{b:subRate(x0,i=>!x0.adv[i]),w:subRate(res.x2,i=>!x0.adv[i])},
   advR:{b:subRate(x0,adv),w:subRate(res.x2,adv)},inR:{b:subRate(x0,ain),w:subRate(res.x1,ain)}};
- const X=S.nx,M=(id,m)=>({auc:aucOf(res[id],m),dr:drAtFar(res[id],m?subRate(x0,m).far:x0.far,m)});X.m={all:Object.fromEntries(XS.map(sc=>[sc.id,M(sc.id)])),adv:{x0:M('x0',adv),x2:M('x2',adv)},ain:{x0:M('x0',ain),x1:M('x1',ain)}};renderNew()}
+ const X=S.nx,M=(id,m)=>({auc:aucOf(res[id],m),dr:drAtFar(res[id],m?subRate(x0,m).far:x0.far,m)});X.m={all:Object.fromEntries(XS.map(sc=>[sc.id,M(sc.id)])),adv:{x0:M('x0',adv),x2:M('x2',adv)},ain:{x0:M('x0',ain),x1:M('x1',ain)},tin:{x0:M('x0',tin),x4:M('x4',tin)}};renderNew()}
 const vrow=(n,g)=>{const[vd,cl]=verdict(g);return`<tr><td>${n}</td><td class="n">${pp(g.dDR)}</td><td class="n">${pp(g.dFA)}</td><td class="n">${pp(g.dJ)} (${pp(g.lo)} إلى ${pp(g.hi)})</td><td class="${cl}">${vd}</td></tr>`};
 const vhead='<thead><tr><th>المقارنة</th><th class="n">فرق الاكتشاف</th><th class="n">فرق الإنذار الكاذب</th><th class="n">فرق صافي الفائدة (فترة 95٪)</th><th>الحكم</th></tr></thead>';
 function renderNew(){const X=S.nx,A=X.A,W=X.W,g=X.g,N0=aNoise(A,false),Nd=aNoise(A,true),rS=aRange(ASL.low,N0,A.mic),rD=aRange(ASL.low,Nd,A.mic),rM=aRange(ASL.mid,N0,A.mic);
@@ -638,7 +654,7 @@ function renderNew(){const X=S.nx,A=X.A,W=X.W,g=X.g,N0=aNoise(A,false),Nd=aNoise
  chart($('#k-rng'),(W2,H)=>{const Ax=axes(W2,H,0,15,0,rmax,{fy:y=>f(y,0)});let gg=Ax.g;for(const e of Object.keys(AENV)){const pts=[];for(let w=0;w<=15.001;w+=.5)pts.push([Ax.X(w),Ax.Y(aRange(ASL.low,aNoise({...A,env:e,wind:w},false),A.mic))]);gg+=poly(pts,cols[e],2);const L=pts[2];gg+=`<text x="${L[0]+4}" y="${L[1]-6}" fill="${cols[e]}" font-size="12">${AENV[e][0]}</text>`}
   return gg+`<line x1="${Ax.X(A.wind)}" x2="${Ax.X(A.wind)}" y1="${Ax.m.t}" y2="${H-Ax.m.b}" stroke="#f0c35a" stroke-dasharray="4 4"/><text x="${Ax.m.l+6}" y="${Ax.m.t+12}" fill="#95b8a6" font-size="11">م</text><text x="${W2-14}" y="${H-30}" text-anchor="end" fill="#95b8a6" font-size="11">رياح م/ث</text>`});
  const ds=[50,100,200,300,500,750,1000,1500];$('#k-pd').innerHTML=ds.map(d=>{const p=Phi((aSNR(ASL.low,Math.hypot(d,100),N0,A.mic)-ADT)/3);return bar(f(d,0)+' م',p,1,p>.5?'#25c26e':'#ff6b4a',pc(p,0))}).join('');
- $('#k-res').innerHTML=vhead+'<tbody>'+vrow('إضافة الشبكة الصوتية (كل الأحداث)',g.ac)+vrow(`داخل المواقع المغطاة فقط (${pc(A.cov,0)} من الأحداث)`,g.acIn)+vrow('الفكرتان معاً مقابل الأساس',g.both)+'</tbody>'+`<caption class="cap" style="caption-side:bottom;text-align:start">داخل المواقع المغطاة: الاكتشاف ${pc(X.inR.b.dr)} ← ${pc(X.inR.w.dr)}، والإنذار الكاذب ${pc(X.inR.b.far)} ← ${pc(X.inR.w.far)}. ${f(X.N*X.R,0)} حدث لكل سيناريو.</caption>`;
+ $('#k-res').innerHTML=vhead+'<tbody>'+vrow('إضافة الشبكة الصوتية (كل الأحداث)',g.ac)+vrow(`داخل المواقع المغطاة فقط (${pc(A.cov,0)} من الأحداث)`,g.acIn)+vrow('الصوتية والحرارية معاً مقابل الأساس',g.both)+'</tbody>'+`<caption class="cap" style="caption-side:bottom;text-align:start">داخل المواقع المغطاة: الاكتشاف ${pc(X.inR.b.dr)} ← ${pc(X.inR.w.dr)}، والإنذار الكاذب ${pc(X.inR.b.far)} ← ${pc(X.inR.w.far)}. ${f(X.N*X.R,0)} حدث لكل سيناريو.</caption>`;
  $('#k-facts').innerHTML='<thead><tr><th>البند</th><th>الشرح</th><th>النوع</th></tr></thead><tbody>'+[
   ['ضعف الصوت مع المسافة','ينتشر كروياً فيضعف 6 ديسيبل كلما تضاعفت المسافة، ويمتصه الهواء بنحو 5 ديسيبل لكل كيلومتر عند تردد قريب من 1 كيلوهرتز. هذا أبطأ بكثير من المجال المغناطيسي الذي يضعف 18 ديسيبل عند كل مضاعفة.','<span class="tag fact">فيزياء</span>'],
   ['كسب المصفوفة','جمع إشارات عدة ميكروفونات يرفع نسبة الإشارة بنحو <span dir="ltr">10·log₁₀(N)</span> حيث N عددها، وتتبع نغمات المحرك والمراوح يضيف نحو 18 ديسيبل مفترضة.','<span class="tag fact">مبدأ</span> <span class="tag hyp">قيمة الكسب</span>'],
@@ -646,18 +662,25 @@ function renderNew(){const X=S.nx,A=X.A,W=X.W,g=X.g,N0=aNoise(A,false),Nd=aNoise
   ['الرياح والمدن','الرياح تولد ضجيجاً في الميكروفون نفسه، والمدن ترفع الضجيج الخلفي. في عاصفة الغبار تُضاف 9 م/ث للرياح.','<span class="tag fact">ظاهرة معروفة</span> <span class="tag hyp">النموذج الكمي</span>'],
   ['التمييز','صوت المحرك نغمي ومنتظم وصوت الطيور غير ذلك، فيساعد على التمييز. لكن الطائرات المدنية نغمية أيضاً، ويفرزها الاستشعار السلبي.','<span class="tag hyp">نسب التمييز مفترضة</span>'],
   ['التغطية','كل مجموعة تغطي بضع مئات من الأمتار، فالشبكة تصلح لحماية مواقع محددة لا لتغطية المملكة كلها.','<span class="tag fact">نتيجة هندسية</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
- $('#w-kpi').innerHTML=kpi('إنذار كاذب في الظروف الصعبة بدون السياق',pc(X.advR.b.far),'al')+kpi('ومع السياق',pc(X.advR.w.far),X.advR.w.far<X.advR.b.far?'ok':'al')+kpi('الاكتشاف في الظروف الصعبة',pc(X.advR.b.dr)+' ← '+pc(X.advR.w.dr),'sm')+kpi('إنذار كاذب في الظروف العادية',pc(X.norm.b.far)+' ← '+pc(X.norm.w.far),'sm')+kpi('الحكم على كل الأحداث',verdict(g.geo)[0],verdict(g.geo)[1]==='good'?'ok':'')+kpi('احتمال كشف القمر للظرف',pc(W.acc*Math.max(.3,1-W.lag/120),0),'un')+kpi('الاكتشاف في الظروف الصعبة عند نفس الإنذار الكاذب',pc(X.m.adv.x0.dr)+' ← '+pc(X.m.adv.x2.dr),(X.m.adv.x2.dr>X.m.adv.x0.dr?'ok':'al')+' sm')+kpi('AUC في الظروف الصعبة (أعلى أفضل)',f(X.m.adv.x0.auc,3)+' ← '+f(X.m.adv.x2.auc,3),(X.m.adv.x2.auc>X.m.adv.x0.auc?'ok':'al')+' sm');
- $('#w-bars').innerHTML=X.byCt.map(c=>`<div style="margin:8px 0 2px;font-size:14px">${c.n}</div>`+bar('بدون السياق',c.b.far,1,'#ff6b4a',pc(c.b.far))+bar('مع السياق',c.w.far,1,'#25c26e',pc(c.w.far))).join('')+'<div style="margin:8px 0 2px;font-size:14px">ظروف عادية</div>'+bar('بدون السياق',X.norm.b.far,1,'#ff6b4a',pc(X.norm.b.far))+bar('مع السياق',X.norm.w.far,1,'#25c26e',pc(X.norm.w.far));
- $('#w-res').innerHTML=vhead+'<tbody>'+vrow('إضافة سياق الطقس (كل الأحداث)',g.geo)+vrow(`تحت الظروف الصعبة فقط (${pc(W.frac,0)} من الأحداث)`,g.geoAdv)+vrow('الفكرتان معاً مقابل الأساس',g.both)+'</tbody>'+`<caption class="cap" style="caption-side:bottom;text-align:start">صافي الفائدة يُقاس عند عتبة إنذار ثابتة. السياق يخفض الإنذار الكاذب والاكتشاف معاً، وAUC (قدرة الفصل بغض النظر عن العتبة) لم يتحسن: ${f(X.m.adv.x0.auc,3)} ← ${f(X.m.adv.x2.auc,3)} تحت الظروف الصعبة. أي أنه يغيّر العتبة فعلياً ولا يحسّن التمييز.</caption>`;
- $('#w-facts').innerHTML='<thead><tr><th>البند</th><th>الشرح</th><th>النوع</th></tr></thead><tbody>'+[
-  ['أقمار الطقس الثابتة','تبقى فوق نقطة ثابتة على ارتفاع نحو 36 ألف كم، فتغطي المنطقة باستمرار وتحدّث الصورة كل 10 إلى 15 دقيقة تقريباً، بدقة بضعة كيلومترات في الأشعة تحت الحمراء.','<span class="tag fact">حقيقة</span>'],
-  ['ما تراه','عواصف الغبار والسحب واضحة فيها، وتساعد مع النماذج الجوية على توقع الانقلابات الحرارية التي تسبب انعكاسات رادارية كاذبة.','<span class="tag fact">حقيقة</span> <span class="tag hyp">دقة الكشف مفترضة</span>'],
-  ['ما لا تراه','لا ترى أي جسم صغير ولا الطيور. هجرة الطيور ترصدها رادارات الطقس الأرضية لا الأقمار.','<span class="tag fact">حقيقة</span>'],
-  ['أثر الظروف في المحاكاة','تحت الظرف الصعب يصبح التشويش شبيهاً بالهدف للرادار (رصد 92٪ ودرجة أعلى)، وفي الغبار يضعف الرصد البصري الأرضي.','<span class="tag hyp">افتراض</span>'],
-  ['كيف يستخدمه النظام','إشارة «ظرف صعب هنا» تدخل الذكاء الاصطناعي مع تفاعلها مع رصد الرادار والمستشعرات، فيتعلم أن يخفف ثقته بها حين يكون الطقس السبب المرجح.','<span class="tag hyp">تصميم مقترح</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
+ const T=W.T,IF=tIF(T),rC=tRange(.5,8,.25,IF),rDu=tRange(.5,8,3,IF),rRec=T.kind==='cam'?.5/(4*IF):0,sec=tSector(T);
+ $('#t-kpi').innerHTML=kpi('مدى رصد جسم صغير (جو صافٍ)',f(rC,0)+' م',rC>300?'ok':'al')+kpi('المدى نفسه في عاصفة غبار',f(rDu,0)+' م','al')+kpi(T.kind==='cam'?'مدى تمييز الطائر من المحرك':'تمييز الشكل',T.kind==='cam'?f(rRec,0)+' م':'لا يميّز','un')+kpi('نسبة السماء المرئية في كل موقع',pc(sec,0),sec>.6?'ok':'un')+kpi('الحكم على كل الأحداث',verdict(g.ir)[0],verdict(g.ir)[1]==='good'?'ok':'')+kpi('الحكم داخل المواقع المغطاة',verdict(g.irIn)[0],verdict(g.irIn)[1]==='good'?'ok':'')+kpi('AUC داخل المواقع (أعلى أفضل)',f(X.m.tin.x0.auc,3)+' ← '+f(X.m.tin.x4.auc,3),(X.m.tin.x4.auc>X.m.tin.x0.auc?'ok':'al')+' sm');
+ const tc=[['جو صافٍ',.25,'#25c26e'],['رطوبة وانعكاسات',.6,'#5cc8ff'],['عاصفة غبار',3,'#ff6b4a']],tmax=tRange(.5,8,.25,5*D/640)*1.08,pir=tRange(.5,8,.25,PIRIF);
+ chart($('#t-rng'),(W2,H)=>{const Ax=axes(W2,H,5,60,0,tmax,{fy:y=>f(y,0)});let gg=Ax.g;for(const[n,sg,c]of tc){const pts=[];for(let fv=5;fv<=60.001;fv+=1)pts.push([Ax.X(fv),Ax.Y(tRange(.5,8,sg,fv*D/640))]);gg+=poly(pts,c,2);const L=pts[3];gg+=`<text x="${L[0]+4}" y="${L[1]-6}" fill="${c}" font-size="12">${n}</text>`}
+  gg+=poly([[Ax.X(5),Ax.Y(pir)],[Ax.X(60),Ax.Y(pir)]],'#f0c35a',1.5,'stroke-dasharray="5 4"')+`<text x="${Ax.X(6)}" y="${Ax.Y(pir)-6}" text-anchor="start" fill="#f0c35a" font-size="12">مستشعر بسيط ${f(pir,0)} م</text>`;
+  if(T.kind==='cam')gg+=`<line x1="${Ax.X(T.fov)}" x2="${Ax.X(T.fov)}" y1="${Ax.m.t}" y2="${H-Ax.m.b}" stroke="#f0c35a" stroke-dasharray="4 4"/>`;
+  return gg+`<text x="${Ax.m.l+6}" y="${Ax.m.t+12}" fill="#95b8a6" font-size="11">م</text><text x="${W2-14}" y="${H-30}" text-anchor="end" fill="#95b8a6" font-size="11">زاوية الرؤية °</text>`});
+ const tds=[50,100,200,400,700,1000,1500,2500,4000];$('#t-pd').innerHTML=tds.map(d=>{const sn=tSNR(.5,8,Math.hypot(d,100),.25,IF),p=Phi(Math.log(sn/5)/.25);return bar(f(d,0)+' م',p,1,p>.5?'#25c26e':'#ff6b4a',pc(p,0))}).join('');
+ $('#t-res').innerHTML=vhead+'<tbody>'+vrow('إضافة المستشعر الحراري (كل الأحداث)',g.ir)+vrow(`داخل المواقع المغطاة وفي مجال الرؤية (${pc(T.cov*sec,0)} من الأحداث)`,g.irIn)+vrow('داخلها وتحت ظروف جوية صعبة',g.irInAdv)+vrow('الصوتية والحرارية معاً مقابل الأساس',g.both)+'</tbody>'+`<caption class="cap" style="caption-side:bottom;text-align:start">داخل مجال الرؤية: الاكتشاف ${pc(X.tinR.b.dr)} ← ${pc(X.tinR.w.dr)}، والإنذار الكاذب ${pc(X.tinR.b.far)} ← ${pc(X.tinR.w.far)}. للمقارنة، فكرة سياق الطقس من القمر التي استُبدلت: ${verdict(g.geo)[0]} (${pp(g.geo.dJ)} نقطة).</caption>`;
+ $('#t-facts').innerHTML='<thead><tr><th>البند</th><th>الشرح</th><th>النوع</th></tr></thead><tbody>'+[
+  ['ما تراه الكاميرا الحرارية','الإشعاع الحراري (طول موجي 8 إلى 14 ميكرومتر) من أي جسم أدفأ من خلفيته. تعمل ليلاً ونهاراً ولا تحتاج إضاءة، والسماء الصافية باردة فتظهر الأجسام الدافئة بوضوح.','<span class="tag fact">حقيقة</span>'],
+  ['الطيور دافئة أيضاً','حرارة جسم الطائر قريبة من 40 درجة، فهي تظهر في الكاميرا مثل الأهداف. التمييز يأتي من الشكل وخفقان الأجنحة، وهذا يحتاج عدة بكسلات على الجسم، أي مسافة قريبة.','<span class="tag fact">حقيقة</span> <span class="tag hyp">نسبة التمييز 90٪</span>'],
+  ['المدى وزاوية الرؤية','كل بكسل يرى زاوية = زاوية الرؤية ÷ 640. زاوية أضيق تعني بكسلاً أصغر ومدى أطول، لكن قطاعاً أصغر من السماء، فتحتاج كاميرات أكثر أو منصة دوّارة.','<span class="tag fact">هندسة بصرية</span>'],
+  ['الغبار والرطوبة','يمتصان الأشعة الحرارية ويشتتانها. المحاكاة تفترض توهيناً 0.25 لكل كم في الجو الصافي و3 لكل كم في عاصفة الغبار، فينهار المدى في العواصف.','<span class="tag fact">ظاهرة معروفة</span> <span class="tag hyp">القيم</span>'],
+  ['المستشعر البسيط','مستشعر أشعة تحت حمراء غير تصويري (مثل حساسات الحركة) يرى بقعة واحدة، فمداه عشرات الأمتار ولا يميز الطائر من المحرك، وينخدع بالشمس والهواء الساخن أكثر. رخيص جداً ويصلح لمحيط قريب.','<span class="tag fact">مبدأ</span> <span class="tag hyp">القيم</span>'],
+  ['فروق الحرارة المفترضة','الجسم الصغير 8 كلفن فوق الخلفية بعرض 0.5 م، والمتوسط 15 كلفن بعرض 2 م، والطائرة المدنية 30 كلفن بعرض 30 م، والطائر 12 كلفن بعرض 0.3 م.','<span class="tag hyp">فرضية من رتب معروفة</span>']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
  $('#c-new').innerHTML='<thead><tr><th>السيناريو</th><th class="n">الاكتشاف</th><th class="n">الإنذار الكاذب</th><th class="n">الدقة</th><th class="n">AUC</th><th class="n">الاكتشاف عند إنذار كاذب الأساس</th></tr></thead><tbody>'+XS.map(sc=>{const r=X.res[sc.id];return`<tr><td>${sc.n}</td><td class="n">${pc(r.dr)}</td><td class="n">${pc(r.far)}</td><td class="n">${pc(r.acc)}</td><td class="n">${f(X.m.all[sc.id].auc,3)}</td><td class="n">${pc(X.m.all[sc.id].dr)}</td></tr>`}).join('')+'</tbody><caption class="cap" style="caption-side:bottom;text-align:start">AUC يقيس قدرة النظام على الفصل بين الهدف وغيره بغض النظر عن عتبة الإنذار (0.5 عشوائي و1 مثالي). العمود الأخير يثبّت الإنذار الكاذب عند مستوى الأساس ويقارن الاكتشاف.</caption>';
  renderReport()}
-$('#k-run').addEventListener('click',()=>busy(runNew));$('#w-run').addEventListener('click',()=>busy(runNew));
+$('#k-run').addEventListener('click',()=>busy(runNew));$('#t-run').addEventListener('click',()=>busy(runNew));
 
 /* ===== 6. المقارنة ===== */
 async function runCompare(){const E=envE(),tau=v('s-tau'),N=Math.max(200,Math.min(8000,v('c-n'))),R=Math.max(1,Math.min(10,v('c-r'))),res={};
@@ -678,9 +701,11 @@ try{const s=JSON.parse(localStorage.getItem('falcon-eye-cost')||'{}');for(const[
 function costs(){const items=COST.map(([id,n])=>[n,Math.max(0,+document.getElementById(id).value||0)]),sub=items.reduce((a,b)=>a+b[1],0);$('#cost-cont').textContent=f(sub*.15,0);$('#cost-tot').textContent=f(sub*1.15,0)+' ر.س';return{items,sub,tot:sub*1.15}}
 $('#r-cost').addEventListener('input',()=>{try{const o={};COST.forEach(([id])=>o[id]=document.getElementById(id).value);localStorage.setItem('falcon-eye-cost',JSON.stringify(o))}catch(e){}costs();renderReport()});
 function newRep(){const X=S.nx,g=X.g,A=X.A,m=X.m,N0=aNoise(A,false),V=g=>{const[t,c]=verdict(g);return`<span class="${c}">${t}</span>`};
- return`<h3>9. فكرتان جديدتان بدل الأقمار والمقياس المغناطيسي</h3><p class="note">اختُبرتا في عالم اصطناعي أصعب: ${pc(X.W.frac,0)} من الأحداث تقع أثناء عواصف غبار أو انعكاسات جوية أو هجرة طيور، فيبدو التشويش للرادار مثل هدف. ${f(X.N*X.R,0)} حدث لكل سيناريو، والمقارنة على الأحداث نفسها.</p>
+ return`<h3>9. أفكار جديدة بدل الأقمار والمقياس المغناطيسي</h3><p class="note">اختُبرتا في عالم اصطناعي أصعب: ${pc(X.W.frac,0)} من الأحداث تقع أثناء عواصف غبار أو انعكاسات جوية أو هجرة طيور، فيبدو التشويش للرادار مثل هدف. ${f(X.N*X.R,0)} حدث لكل سيناريو، والمقارنة على الأحداث نفسها.</p>
  <p><b>أ. شبكة حساسات صوتية: ${V(g.ac)} على كل الأحداث، و${V(g.acIn)} داخل المواقع المغطاة.</b> مدى رصد جسم صغير منخفض نحو ${f(aRange(ASL.low,N0,A.mic),0)} م في الإعداد الحالي (${AENV[A.env][0]}، رياح ${f(A.wind,1)} م/ث)، ويهبط إلى ${f(aRange(ASL.low,aNoise(A,true),A.mic),0)} م في عاصفة الغبار، مقابل ${f(S.mag?S.mag.rSmall:NaN,1)} م للمقياس المغناطيسي. داخل المواقع المغطاة ارتفع صافي الفائدة ${pp(g.acIn.dJ)} نقطة وAUC من ${f(m.ain.x0.auc,3)} إلى ${f(m.ain.x1.auc,3)}. الحدود: تغطيتها محلية حول المواقع، والرياح والمدن تقلص مداها، وكل مستويات الصوت ونسب التمييز فرضيات تحتاج قياساً ميدانياً.</p>
- <p><b>ب. أقمار الطقس الثابتة كسياق: لا تضيف قدرة تمييز.</b> خفّضت الإنذار الكاذب تحت الظروف الصعبة من ${pc(X.advR.b.far)} إلى ${pc(X.advR.w.far)}، لكنها خفّضت الاكتشاف فيها من ${pc(X.advR.b.dr)} إلى ${pc(X.advR.w.dr)}، فكان الحكم على صافي الفائدة عند العتبة نفسها ${V(g.geo)}. عند تثبيت الإنذار الكاذب على مستوى الأساس يصبح الاكتشاف ${pc(m.adv.x0.dr)} مقابل ${pc(m.adv.x2.dr)}، وAUC ${f(m.adv.x0.auc,3)} مقابل ${f(m.adv.x2.auc,3)}، والنتيجة نفسها تقريباً حتى بقمر مثالي الدقة. السبب في افتراضات المحاكاة: تحت الظرف الصعب يصبح التشويش شبيهاً بالهدف للرادار، فأقصى ما يفعله السياق أن يقول «لا تثق بالرادار الآن»، وهذا يقلل الإنذارات الكاذبة والصادقة معاً. فائدتها الوحيدة المحتملة: ضبط عتبة الإنذار حسب الطقس إذا كانت كلفة الإنذار الكاذب عالية، لا تحسين الرصد.</p>`}
+ <p><b>ب. كاميرات حرارية ومستشعرات أشعة تحت حمراء (${X.W.T.kind==='cam'?'كاميرا حرارية تصويرية':'مستشعر بسيط غير تصويري'}): ${V(g.ir)} على كل الأحداث، و${V(g.irIn)} داخل المواقع وفي مجال الرؤية.</b> مدى رصد جسم صغير نحو ${f(tRange(.5,8,.25,tIF(X.W.T)),0)} م في الجو الصافي، وينهار إلى ${f(tRange(.5,8,3,tIF(X.W.T)),0)} م في عاصفة الغبار. داخل مجال الرؤية تغيّر الاكتشاف من ${pc(X.tinR.b.dr)} إلى ${pc(X.tinR.w.dr)} والإنذار الكاذب من ${pc(X.tinR.b.far)} إلى ${pc(X.tinR.w.far)}، وAUC من ${f(m.tin.x0.auc,3)} إلى ${f(m.tin.x4.auc,3)}. ${X.W.T.kind==='cam'?`الكاميرا تميّز الطائر من المحرك حتى نحو ${f(.5/(4*tIF(X.W.T)),0)} م فقط، وتغطي ${pc(tSector(X.W.T),0)} من السماء في كل موقع.`:'المستشعر البسيط لا يميّز الشكل، فيرى الطائر مثل الهدف.'} الحدود: تحتاج خط رؤية مباشراً، والغبار يعطلها حين تكون الحاجة أشد، والطيور الدافئة تشبه الأهداف من بعيد.</p>
+ <p><b>ج. الصوتية والحرارية معاً: ${V(g.both)}</b> (فرق صافي الفائدة ${pp(g.both.dJ)} نقطة على كل الأحداث).</p>
+ <p class="note">فكرة سابقة استُبدلت: أقمار الطقس الثابتة كسياق لا ككاشف. خفّضت الإنذار الكاذب تحت الظروف الصعبة لكنها خفّضت الاكتشاف معه، ولم تحسّن التمييز (AUC ${f(m.adv.x0.auc,3)} مقابل ${f(m.adv.x2.auc,3)})، فالحكم ${V(g.geo)}.</p>`}
 function renderReport(){const C=S.cmp,O=S.orbit,O1=S.orbit1,M=S.mem,G2=S.mag;if(!C||!O||!M||!G2){$('#rep').innerHTML='<p>لم تكتمل الاختبارات بعد. اضغط «تشغيل كل الاختبارات».</p>';return}
  const r=C.res,gn=q=>C.gains.find(g=>g.q===q),cst=costs(),fus=C.gains[1],sp=gn('LEO'),pas=gn('سلبي'),mag=gn('مغناطيسي'),memGain=1-M.rmseK/M.rmseH;
  const V=g=>{const[t,c]=verdict(g);return`<span class="${c}">${t}</span>`},useful=[],notUseful=[];
